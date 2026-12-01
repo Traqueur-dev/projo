@@ -13,7 +13,7 @@ services:
       - {{ projo_dir }}/jellyfin/config:/config
       - {{ projo_dir }}/jellyfin/cache:/cache
       - {{ projo_dir }}/jellyfin/media:/media:ro
-      # Replaces the web app's theme list; read on each page load, so no restart needed
+      # Replaces the web app's theme list
       - {{ projo_dir }}/jellyfin/web-config.json:/jellyfin/jellyfin-web/config.json:ro
     networks: [edge]
 

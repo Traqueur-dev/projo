@@ -46,6 +46,8 @@
     src: "{{ projo_jellyfin_web_config }}"
     dest: "{{ projo_dir }}/jellyfin/web-config.json"
     mode: "0644"
+  # The file is replaced, not edited, and a running container keeps seeing the old one
+  notify: Restart jellyfin
 
 - name: Give the shared Caddy Jellyfin's private site
   ansible.builtin.template:
