@@ -226,13 +226,28 @@ body:not(.dashboardDocument) .selectLabelFocused { color: var(--projo-accent) !i
 /* Detail page: every action is a raised circle like the play button, hollowed under the pointer */
 body:not(.dashboardDocument) .detailButton {
   border-radius: 50%;
-  margin: 0 0.35em;
+  /* Jellyfin glues them together with margin: 0 !important; room for each one's shadow */
+  margin: 0 0.6em !important;
   background: var(--projo-bg);
   box-shadow: var(--projo-raised-sm);
   transition: box-shadow 0.2s ease;
 }
 body:not(.dashboardDocument) .detailButton:hover { box-shadow: var(--projo-inset); }
 body:not(.dashboardDocument) .detailButton.btnPlay:hover { box-shadow: var(--projo-raised-sm); filter: brightness(1.08); }
+/* Track choices (video, audio, subtitles): text and arrow centred in their hollow pill, even when there is
+   only one choice and Jellyfin drops the padding */
+body:not(.dashboardDocument) .trackSelections > .selectContainer { margin: 0.6em 0; }
+body:not(.dashboardDocument) .detailTrackSelect,
+body:not(.dashboardDocument) .detailTrackSelect[disabled] {
+  padding: 0.4em 2.2em 0.4em 1em !important;
+  line-height: 1.4;
+}
+body:not(.dashboardDocument) .trackSelections .selectArrowContainer {
+  top: 50% !important;
+  bottom: auto !important;
+  right: 0.8em !important;
+  transform: translateY(-50%);
+}
 /* Film logos are mostly white: a soft dark halo keeps them readable on the light surface */
 body:not(.dashboardDocument) .detailLogo { filter: drop-shadow(0 2px 6px rgba(43, 31, 61, 0.55)); }
 html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) .detailLogo { filter: none; }
