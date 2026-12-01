@@ -1,0 +1,35 @@
+{
+  "includeCorsCredentials": false,
+  "multiserver": false,
+  "themes": [
+    {
+      "name": "Projo clair",
+      "id": "light",
+      "color": "#ECE6F5",
+      "default": true
+    },
+    {
+      "name": "Projo sombre",
+      "id": "dark",
+      "color": "#2B2038"
+    }
+  ],
+  "menuLinks": [],
+  "servers": [],
+  "plugins": [
+    "playAccessValidation/plugin",
+    "experimentalWarnings/plugin",
+    "htmlAudioPlayer/plugin",
+    "htmlVideoPlayer/plugin",
+    "photoPlayer/plugin",
+    "comicsPlayer/plugin",
+    "bookPlayer/plugin",
+    "youtubePlayer/plugin",
+    "backdropScreensaver/plugin",
+    "pdfPlayer/plugin",
+    "logoScreensaver/plugin",
+    "sessionPlayer/plugin",
+    "chromecastPlayer/plugin",
+    "syncPlay/plugin"
+  ]
+}

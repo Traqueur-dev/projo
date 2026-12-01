@@ -41,6 +41,12 @@
     mode: "0644"
   notify: Restart jellyfin
 
+- name: Give the web app the two Projo themes
+  ansible.builtin.copy:
+    src: "{{ projo_jellyfin_web_config }}"
+    dest: "{{ projo_dir }}/jellyfin/web-config.json"
+    mode: "0644"
+
 - name: Give the shared Caddy Jellyfin's private site
   ansible.builtin.template:
     src: projo-jellyfin.caddy.j2

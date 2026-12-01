@@ -1,7 +1,8 @@
-/* Projo for Jellyfin 10.11: light mauve neumorphism over the Dark theme, which every user starts with.
+/* Projo for Jellyfin 10.11: mauve neumorphism, light or dark.
    One surface colour, raised by a dark and a light shadow, hollowed when pressed or selected.
-   The admin dashboard keeps Jellyfin's own look: every rule is scoped out of body.dashboardDocument.
-   For a dark version, swap the seven colours below for: #2B2038 #1C1426 #3C2D4E #F3ECFF #C4B5DA #C9A3FF #24163A */
+   branding/jellyfin-web-config.json leaves two themes in each user's display settings: "Projo clair" (Jellyfin's
+   light theme underneath, the default) and "Projo sombre" (its dark theme); html[data-theme] says which one is on.
+   The admin dashboard keeps Jellyfin's own look: every rule is scoped out of body.dashboardDocument. */
 
 @font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap;
   src: url("/projo-fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); }
@@ -23,6 +24,19 @@
   --projo-raised: 8px 8px 16px var(--projo-dark), -8px -8px 16px var(--projo-light);
   --projo-raised-sm: 4px 4px 8px var(--projo-dark), -4px -4px 8px var(--projo-light);
   --projo-inset: inset 5px 5px 10px var(--projo-dark), inset -5px -5px 10px var(--projo-light);
+  --projo-veil: rgba(236, 230, 245, 0.9);
+  --projo-track: rgba(43, 31, 61, 0.25);
+}
+html[data-theme="dark"] {
+  --projo-bg: #2B2038;
+  --projo-dark: #1C1426;
+  --projo-light: #3C2D4E;
+  --projo-text: #F3ECFF;
+  --projo-muted: #C4B5DA;
+  --projo-accent: #C9A3FF;
+  --projo-on-accent: #24163A;
+  --projo-veil: rgba(43, 32, 56, 0.9);
+  --projo-track: rgba(243, 236, 255, 0.2);
 }
 
 /* ---------- Surface and text ---------- */
@@ -41,7 +55,7 @@ body:not(.dashboardDocument) .visualCardBox {
   color: var(--projo-text) !important;
 }
 body:not(.dashboardDocument) { min-height: 100vh; font-family: "Nunito", system-ui, sans-serif; }
-body:not(.dashboardDocument) .backgroundContainer.withBackdrop { background-color: rgba(236, 230, 245, 0.9) !important; }
+body:not(.dashboardDocument) .backgroundContainer.withBackdrop { background-color: var(--projo-veil) !important; }
 
 body:not(.dashboardDocument) .secondaryText,
 body:not(.dashboardDocument) .cardText-secondary,
@@ -175,7 +189,7 @@ body:not(.dashboardDocument) .defaultCardBackground5 {
 
 /* Progress, counters, watched marks */
 body:not(.dashboardDocument) .innerCardFooter { background: transparent !important; }
-body:not(.dashboardDocument) .itemProgressBar { border-radius: 99px; overflow: hidden; background: rgba(43, 31, 61, 0.25) !important; }
+body:not(.dashboardDocument) .itemProgressBar { border-radius: 99px; overflow: hidden; background: var(--projo-track) !important; }
 body:not(.dashboardDocument) .itemProgressBarForeground { background-color: var(--projo-accent) !important; }
 body:not(.dashboardDocument) .playedIndicator,
 body:not(.dashboardDocument) .countIndicator,
