@@ -74,7 +74,8 @@ body:not(.dashboardDocument) .skinHeader-withBackground {
   background: var(--projo-bg) !important;
   color: var(--projo-text) !important;
   backdrop-filter: none !important;
-  box-shadow: 0 6px 14px var(--projo-dark);
+  /* The bar sits above the page: one soft shadow straight down, nothing on top */
+  box-shadow: 0 4px 10px -2px var(--projo-dark);
 }
 body:not(.dashboardDocument) .skinHeader.semiTransparent { background: transparent !important; box-shadow: none; }
 body:not(.dashboardDocument) .pageTitleWithDefaultLogo {
@@ -91,12 +92,14 @@ body:not(.dashboardDocument) .pageTitleWithDefaultLogo::after {
   line-height: 1;
 }
 
+/* Header buttons stay flat on the bar and hollow out under the pointer: a raised shadow gets clipped by the bar's edges */
 body:not(.dashboardDocument) .headerButton {
   border-radius: 50%;
-  margin: 0 0.25em;
-  box-shadow: var(--projo-raised-sm);
   color: var(--projo-text) !important;
+  background: transparent !important;
+  box-shadow: none;
 }
+body:not(.dashboardDocument) .headerRight { padding-right: 0.4em; }
 
 /* Tabs (Accueil, Favoris, Films…): a hollow track, the active tab filled */
 body:not(.dashboardDocument) .headerTabs .emby-tabs-slider {
@@ -104,7 +107,7 @@ body:not(.dashboardDocument) .headerTabs .emby-tabs-slider {
   padding: 0.3em;
   box-shadow: var(--projo-inset);
 }
-body:not(.dashboardDocument) .emby-tab-button { border-radius: 99px; font-weight: 700; }
+body:not(.dashboardDocument) .emby-tab-button { border-radius: 99px; font-weight: 700; padding: 0.6em 1.4em; }
 body:not(.dashboardDocument) .emby-tab-button-active,
 body:not(.dashboardDocument) .emby-tab-button.emby-button-active {
   background: var(--projo-accent) !important;
@@ -113,6 +116,10 @@ body:not(.dashboardDocument) .emby-tab-button.emby-button-active {
 body:not(.dashboardDocument) .emby-tab-button:hover { color: var(--projo-accent) !important; }
 body:not(.dashboardDocument) .emby-tab-button-active:hover { color: var(--projo-on-accent) !important; }
 body:not(.dashboardDocument) .emby-tab-button-selection-bar { display: none; }
+/* On wide screens Jellyfin lifts the tabs into the bar: centre the slimmer track on the buttons' line */
+@media all and (min-width: 100em) {
+  body:not(.dashboardDocument) .headerTabs { margin-top: -3.7em; margin-bottom: 0.7em; }
+}
 
 /* ---------- Cards: rounded, raised, a little lift on hover ---------- */
 body:not(.dashboardDocument) .cardScalable,
