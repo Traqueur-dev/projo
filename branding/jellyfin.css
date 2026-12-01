@@ -1,0 +1,247 @@
+/* Projo for Jellyfin 10.11: light mauve neumorphism over the Dark theme, which every user starts with.
+   One surface colour, raised by a dark and a light shadow, hollowed when pressed or selected.
+   The admin dashboard keeps Jellyfin's own look: every rule is scoped out of body.dashboardDocument.
+   For a dark version, swap the seven colours below for: #2B2038 #1C1426 #3C2D4E #F3ECFF #C4B5DA #C9A3FF #24163A */
+
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap;
+  src: url("/projo-fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 500; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --projo-bg: #ECE6F5;
+  --projo-dark: #CDC2DF;
+  --projo-light: #FFFFFF;
+  --projo-text: #2B1F3D;
+  --projo-muted: #5A4D6E;
+  --projo-accent: #6B3FC4;
+  --projo-on-accent: #FFFFFF;
+  --projo-raised: 8px 8px 16px var(--projo-dark), -8px -8px 16px var(--projo-light);
+  --projo-raised-sm: 4px 4px 8px var(--projo-dark), -4px -4px 8px var(--projo-light);
+  --projo-inset: inset 5px 5px 10px var(--projo-dark), inset -5px -5px 10px var(--projo-light);
+}
+
+/* ---------- Surface and text ---------- */
+body:not(.dashboardDocument),
+body:not(.dashboardDocument) .backgroundContainer,
+body:not(.dashboardDocument) .mainDrawer,
+body:not(.dashboardDocument) .dialog,
+body:not(.dashboardDocument) .formDialogFooter:not(.formDialogFooter-clear),
+body:not(.dashboardDocument) .noBackdropTransparency .detailPagePrimaryContainer,
+body:not(.dashboardDocument) .noBackdropTransparency .detailPageSecondaryContainer,
+body:not(.dashboardDocument) .detailRibbon,
+body:not(.dashboardDocument) .collapseContent,
+body:not(.dashboardDocument) .paperList,
+body:not(.dashboardDocument) .visualCardBox {
+  background-color: var(--projo-bg) !important;
+  color: var(--projo-text) !important;
+}
+body:not(.dashboardDocument) { min-height: 100vh; font-family: "Nunito", system-ui, sans-serif; }
+body:not(.dashboardDocument) .backgroundContainer.withBackdrop { background-color: rgba(236, 230, 245, 0.9) !important; }
+
+body:not(.dashboardDocument) .secondaryText,
+body:not(.dashboardDocument) .cardText-secondary,
+body:not(.dashboardDocument) .fieldDescription,
+body:not(.dashboardDocument) .listItem .secondary,
+body:not(.dashboardDocument) .inputLabel,
+body:not(.dashboardDocument) .inputLabelUnfocused,
+body:not(.dashboardDocument) .selectLabelUnfocused,
+body:not(.dashboardDocument) .itemMiscInfo,
+body:not(.dashboardDocument) .emby-tab-button {
+  color: var(--projo-muted) !important;
+}
+
+body:not(.dashboardDocument) .sectionTitle,
+body:not(.dashboardDocument) .itemName,
+body:not(.dashboardDocument) .cardText,
+body:not(.dashboardDocument) .listItemBodyText,
+body:not(.dashboardDocument) .navMenuOptionText,
+body:not(.dashboardDocument) .paper-icon-button-light,
+body:not(.dashboardDocument) .button-flat {
+  color: var(--projo-text);
+}
+body:not(.dashboardDocument) .sectionTitle { font-weight: 800; }
+body:not(.dashboardDocument) .itemName,
+body:not(.dashboardDocument) #loginPage .sectionTitle { font-family: "DM Serif Display", serif; font-weight: 400; }
+
+/* ---------- Header: the popcorn and the name instead of Jellyfin's logo ---------- */
+body:not(.dashboardDocument) .skinHeader,
+body:not(.dashboardDocument) .skinHeader-withBackground {
+  background: var(--projo-bg) !important;
+  color: var(--projo-text) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 6px 14px var(--projo-dark);
+}
+body:not(.dashboardDocument) .skinHeader.semiTransparent { background: transparent !important; box-shadow: none; }
+body:not(.dashboardDocument) .pageTitleWithDefaultLogo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Ccircle cx='13' cy='13' r='7' fill='%23C9A3FF'/%3E%3Ccircle cx='22' cy='9' r='8' fill='%23C9A3FF'/%3E%3Ccircle cx='31' cy='13' r='7' fill='%23C9A3FF'/%3E%3Cpath d='M6 16h32l-4 30H10z' fill='%236B3FC4'/%3E%3Cpath d='M16 16l1 30M28 16l-1 30' stroke='%23ECE6F5' stroke-width='3'/%3E%3C/svg%3E") !important;
+  background-size: contain !important;
+  background-position: left center !important;
+  width: auto !important;
+  padding-left: 1.9em;
+}
+body:not(.dashboardDocument) .pageTitleWithDefaultLogo::after {
+  content: "Projo";
+  font-family: "DM Serif Display", serif;
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+body:not(.dashboardDocument) .headerButton {
+  border-radius: 50%;
+  margin: 0 0.25em;
+  box-shadow: var(--projo-raised-sm);
+  color: var(--projo-text) !important;
+}
+
+/* Tabs (Accueil, Favoris, Films…): a hollow track, the active tab filled */
+body:not(.dashboardDocument) .headerTabs .emby-tabs-slider {
+  border-radius: 99px;
+  padding: 0.3em;
+  box-shadow: var(--projo-inset);
+}
+body:not(.dashboardDocument) .emby-tab-button { border-radius: 99px; font-weight: 700; }
+body:not(.dashboardDocument) .emby-tab-button-active,
+body:not(.dashboardDocument) .emby-tab-button.emby-button-active {
+  background: var(--projo-accent) !important;
+  color: var(--projo-on-accent) !important;
+}
+body:not(.dashboardDocument) .emby-tab-button:hover { color: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .emby-tab-button-active:hover { color: var(--projo-on-accent) !important; }
+body:not(.dashboardDocument) .emby-tab-button-selection-bar { display: none; }
+
+/* ---------- Cards: rounded, raised, a little lift on hover ---------- */
+body:not(.dashboardDocument) .cardScalable,
+body:not(.dashboardDocument) .cardImageContainer {
+  border-radius: 18px !important;
+}
+body:not(.dashboardDocument) .cardScalable {
+  box-shadow: var(--projo-raised);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body:not(.dashboardDocument) .card:hover .cardScalable,
+body:not(.dashboardDocument) .card:focus .cardScalable {
+  transform: translateY(-3px);
+  box-shadow: 10px 10px 20px var(--projo-dark), -10px -10px 20px var(--projo-light);
+}
+body:not(.dashboardDocument) .card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  border: 0;
+  outline: 3px solid var(--projo-accent);
+  outline-offset: 3px;
+}
+body:not(.dashboardDocument) .cardOverlayContainer { border-radius: 18px; }
+body:not(.dashboardDocument) .defaultCardBackground1,
+body:not(.dashboardDocument) .defaultCardBackground2,
+body:not(.dashboardDocument) .defaultCardBackground3,
+body:not(.dashboardDocument) .defaultCardBackground4,
+body:not(.dashboardDocument) .defaultCardBackground5 {
+  background-color: var(--projo-accent) !important;
+}
+
+/* Progress, counters, watched marks */
+body:not(.dashboardDocument) .itemProgressBar { border-radius: 99px; overflow: hidden; }
+body:not(.dashboardDocument) .itemProgressBarForeground { background-color: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .playedIndicator,
+body:not(.dashboardDocument) .countIndicator,
+body:not(.dashboardDocument) .mediaSourceIndicator {
+  background: var(--projo-accent) !important;
+  color: var(--projo-on-accent) !important;
+}
+
+/* ---------- Buttons ---------- */
+body:not(.dashboardDocument) .raised,
+body:not(.dashboardDocument) .fab,
+body:not(.dashboardDocument) .emby-button.detailFloatingButton {
+  background: var(--projo-bg) !important;
+  color: var(--projo-text) !important;
+  border-radius: 14px;
+  box-shadow: var(--projo-raised-sm) !important;
+}
+body:not(.dashboardDocument) .raised:active,
+body:not(.dashboardDocument) .fab:active { box-shadow: var(--projo-inset) !important; }
+body:not(.dashboardDocument) .button-submit,
+body:not(.dashboardDocument) .btnPlay.raised,
+body:not(.dashboardDocument) .detailButton.btnPlay {
+  background: var(--projo-accent) !important;
+  color: var(--projo-on-accent) !important;
+  font-weight: 800;
+}
+body:not(.dashboardDocument) .button-link,
+body:not(.dashboardDocument) .inputLabelFocused,
+body:not(.dashboardDocument) .selectLabelFocused { color: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .detailButton { border-radius: 50%; }
+body:not(.dashboardDocument) .detailButton-content { color: var(--projo-text); }
+body:not(.dashboardDocument) .ratingbutton-icon-withrating,
+body:not(.dashboardDocument) .playstatebutton-icon-played { color: var(--projo-accent) !important; }
+@media (hover: hover) and (pointer: fine) {
+  body:not(.dashboardDocument) .paper-icon-button-light:hover:not(:disabled) {
+    color: var(--projo-accent) !important;
+    background-color: transparent !important;
+    box-shadow: var(--projo-inset);
+  }
+}
+
+/* ---------- Side menu ---------- */
+body:not(.dashboardDocument) .mainDrawer { box-shadow: 8px 0 18px var(--projo-dark); }
+body:not(.dashboardDocument) .navMenuOption { border-radius: 14px; margin: 0.2em 0.6em; }
+body:not(.dashboardDocument) .navMenuOption:hover { background: transparent !important; box-shadow: var(--projo-inset); }
+body:not(.dashboardDocument) .navMenuOption-selected {
+  background: var(--projo-accent) !important;
+  color: var(--projo-on-accent) !important;
+}
+body:not(.dashboardDocument) .navMenuOption-selected .navMenuOptionText { color: var(--projo-on-accent); }
+body:not(.dashboardDocument) .sidebarHeader { color: var(--projo-muted); }
+
+/* ---------- Forms: hollow fields ---------- */
+body:not(.dashboardDocument) .emby-input,
+body:not(.dashboardDocument) .emby-textarea,
+body:not(.dashboardDocument) .emby-select-withcolor {
+  background: var(--projo-bg) !important;
+  color: var(--projo-text) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: var(--projo-inset);
+}
+body:not(.dashboardDocument) .emby-input:focus,
+body:not(.dashboardDocument) .emby-textarea:focus,
+body:not(.dashboardDocument) .emby-select-withcolor:focus { box-shadow: var(--projo-inset), 0 0 0 2px var(--projo-accent); }
+body:not(.dashboardDocument) .emby-select-withcolor > option { background: var(--projo-bg); color: var(--projo-text); }
+body:not(.dashboardDocument) .emby-checkbox:checked + span + .checkboxOutline {
+  background-color: var(--projo-accent) !important;
+  border-color: var(--projo-accent) !important;
+}
+body:not(.dashboardDocument) .checkboxOutline { border-color: var(--projo-muted); }
+
+/* ---------- Login page: a raised card around the form, the message under it ---------- */
+body:not(.dashboardDocument) #loginPage .manualLoginForm,
+body:not(.dashboardDocument) #loginPage .visualLoginForm {
+  max-width: 26em;
+  padding: 2em;
+  border-radius: 28px;
+  background: var(--projo-bg);
+  box-shadow: var(--projo-raised);
+}
+body:not(.dashboardDocument) #loginPage .loginDisclaimer {
+  color: var(--projo-muted);
+  max-width: 30em;
+  margin: 1.5em auto 0;
+  line-height: 1.5;
+}
+
+/* ---------- Lists, dialogs, toasts, scrollbars ---------- */
+body:not(.dashboardDocument) .listItem:hover { background: transparent; box-shadow: var(--projo-inset); border-radius: 14px; }
+body:not(.dashboardDocument) .dialog { border-radius: 24px; box-shadow: var(--projo-raised); }
+body:not(.dashboardDocument) .formDialogHeader:not(.formDialogHeader-clear) {
+  background: var(--projo-bg) !important;
+  color: var(--projo-text) !important;
+}
+body:not(.dashboardDocument) .actionsheetDivider { background: var(--projo-dark); }
+body:not(.dashboardDocument) .toast { background: var(--projo-text) !important; color: var(--projo-bg) !important; border-radius: 14px; }
+body:not(.dashboardDocument) ::-webkit-scrollbar-track,
+body:not(.dashboardDocument) ::-webkit-scrollbar-track-piece { background: var(--projo-bg); }
+body:not(.dashboardDocument) ::-webkit-scrollbar-thumb:vertical { background: var(--projo-dark); border-radius: 99px; }
+body:not(.dashboardDocument) .progressring-spiner { border-color: var(--projo-accent); }

@@ -21,6 +21,7 @@
   loop:
     - "{{ projo_dir }}/jellyfin"
     - "{{ projo_dir }}/jellyfin/config"
+    - "{{ projo_dir }}/jellyfin/config/config"
     - "{{ projo_dir }}/jellyfin/cache"
     - "{{ projo_dir }}/jellyfin/media"
     - "{{ projo_dir }}/jellyfin/media/films"
@@ -31,6 +32,14 @@
     dest: "{{ projo_dir }}/jellyfin/compose.yml"
     mode: "0644"
   # compose up below recreates the container when this changes
+
+# Jellyfin reads it at start, so a change restarts it; edits made in its settings page are replaced here
+- name: Write the theme and the login message
+  ansible.builtin.template:
+    src: branding.xml.j2
+    dest: "{{ projo_dir }}/jellyfin/config/config/branding.xml"
+    mode: "0644"
+  notify: Restart jellyfin
 
 - name: Give the shared Caddy Jellyfin's private site
   ansible.builtin.template:
