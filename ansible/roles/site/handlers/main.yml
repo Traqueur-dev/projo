@@ -2,6 +2,7 @@
   community.docker.docker_compose_v2:
     project_src: "{{ projo_dir }}"
     state: restarted
+  ignore_errors: "{{ ansible_check_mode }}"    # a dry run on a fresh host has not created the project
 
 - name: Reload edge
   ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
