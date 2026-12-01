@@ -1,0 +1,5 @@
+- name: Restart uptime
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/uptime"
+    state: restarted
+  ignore_errors: "{{ ansible_check_mode }}"    # a dry run on a fresh host has not created the project

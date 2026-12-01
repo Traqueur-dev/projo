@@ -7,3 +7,8 @@ projo_edge_sites_dir: /srv/edge/sites
 projo_edge_container: edge-caddy
 
 projo_caddy_version: "2.11.9"
+
+# The host's address in the NetBird network: admin tools listen on it only
+projo_vps_netbird_ip: 100.119.187.216
+
+projo_uptime_kuma_version: "2"

@@ -4,3 +4,4 @@
   become: true
   roles:
     - { role: site, tags: site }
+    - { role: uptime, tags: uptime }
