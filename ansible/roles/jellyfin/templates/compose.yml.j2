@@ -1,0 +1,21 @@
+# {{ ansible_managed }}
+name: projo-jellyfin
+
+services:
+  jellyfin:
+    image: "jellyfin/jellyfin:{{ projo_jellyfin_version }}"
+    # The shared Caddy reaches it by this name
+    container_name: projo-jellyfin
+    restart: unless-stopped
+    environment:
+      JELLYFIN_PublishedServerUrl: "http://{{ projo_jellyfin_host }}"
+    volumes:
+      - {{ projo_dir }}/jellyfin/config:/config
+      - {{ projo_dir }}/jellyfin/cache:/cache
+      - {{ projo_dir }}/jellyfin/media:/media:ro
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true

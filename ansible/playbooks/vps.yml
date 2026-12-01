@@ -5,4 +5,5 @@
   roles:
     - { role: site, tags: site }
     - { role: uptime, tags: uptime }
+    - { role: jellyfin, tags: jellyfin }
     - { role: admin, tags: admin }

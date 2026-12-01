@@ -1,0 +1,48 @@
+# For now a private trial on the VPS, to work on the theme; it moves to the home server when it arrives
+- name: Check that the host gives what the role needs
+  ansible.builtin.assert:
+    that:
+      - projo_jellyfin_version is defined
+      - projo_jellyfin_host is defined
+      - projo_jellyfin_upstream is defined
+      - projo_netbird_range is defined
+      - projo_edge_network is defined
+      - projo_edge_sites_dir is defined
+      - projo_edge_container is defined
+    fail_msg: set projo_jellyfin_version, projo_jellyfin_host, projo_jellyfin_upstream, projo_netbird_range and the projo_edge_* values
+
+- name: Create the Jellyfin directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ projo_dir }}/jellyfin"
+    - "{{ projo_dir }}/jellyfin/config"
+    - "{{ projo_dir }}/jellyfin/cache"
+    - "{{ projo_dir }}/jellyfin/media"
+    - "{{ projo_dir }}/jellyfin/media/films"
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/jellyfin/compose.yml"
+    mode: "0644"
+  # compose up below recreates the container when this changes
+
+- name: Give the shared Caddy Jellyfin's private site
+  ansible.builtin.template:
+    src: projo-jellyfin.caddy.j2
+    dest: "{{ projo_edge_sites_dir }}/projo-jellyfin.caddy"
+    mode: "0644"
+  notify: Reload edge for jellyfin
+
+- name: Start Jellyfin
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/jellyfin"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"

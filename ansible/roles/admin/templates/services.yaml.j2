@@ -1,5 +1,5 @@
 # {{ ansible_managed }}
-# Jellyfin, Seerr, Sonarr, Radarr, qBittorrent and the rest join when the home server is up
+# Seerr, Sonarr, Radarr, qBittorrent and the rest join when the home server is up
 - Projo:
     - Page d'accueil:
         icon: mdi-popcorn-#C9A3FF
@@ -11,3 +11,8 @@
         href: http://{{ projo_uptime_host }}/
         description: Sondes et alertes Discord
         siteMonitor: http://projo-uptime-kuma:3001
+    - Jellyfin:
+        icon: jellyfin.svg
+        href: http://{{ projo_jellyfin_host }}/
+        description: Essai sur le VPS, en attendant le mini-PC
+        siteMonitor: http://{{ projo_jellyfin_upstream }}/health
