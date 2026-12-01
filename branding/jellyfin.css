@@ -1,7 +1,8 @@
 /* Projo for Jellyfin 10.11: mauve neumorphism, light or dark.
    One surface colour, raised by a dark and a light shadow, hollowed when pressed or selected.
    branding/jellyfin-web-config.json leaves two themes in each user's display settings: "Projo clair" (Jellyfin's
-   light theme underneath, the default) and "Projo sombre" (its dark theme); html[data-theme] says which one is on.
+   light theme underneath, the default) and "Projo sombre" (its dark theme). Which one is on is read from the theme
+   stylesheet Jellyfin loads: html[data-theme] can say "dark" while the user picked light, MUI resets it.
    The admin dashboard keeps Jellyfin's own look: every rule is scoped out of body.dashboardDocument. */
 
 @font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap;
@@ -27,7 +28,7 @@
   --projo-veil: rgba(236, 230, 245, 0.9);
   --projo-track: rgba(43, 31, 61, 0.25);
 }
-html[data-theme="dark"] {
+html:has(link[href*="themes/dark/theme.css"]) {
   --projo-bg: #2B2038;
   --projo-dark: #1C1426;
   --projo-light: #3C2D4E;
@@ -99,7 +100,7 @@ body:not(.dashboardDocument) .pageTitleWithDefaultLogo {
   width: auto !important;
   padding-left: 1.9em;
 }
-html[data-theme="dark"] body:not(.dashboardDocument) .pageTitleWithDefaultLogo {
+html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) .pageTitleWithDefaultLogo {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Ccircle cx='13' cy='13' r='7' fill='%23F3E1FF'/%3E%3Ccircle cx='22' cy='9' r='8' fill='%23F3E1FF'/%3E%3Ccircle cx='31' cy='13' r='7' fill='%23F3E1FF'/%3E%3Cpath d='M6 16h32l-4 30H10z' fill='%23C9A3FF'/%3E%3Cpath d='M16 16l1 30M28 16l-1 30' stroke='%232B2038' stroke-width='3'/%3E%3C/svg%3E") !important;
 }
 body:not(.dashboardDocument) .pageTitleWithDefaultLogo::after {
