@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+# Plain HTTP: .internal is not forced to HTTPS, and NetBird already encrypts the traffic
+http://{{ projo_admin_host }} {
+	# Only for our NetBird devices, even if someone sends this name to the public address
+	@outside not remote_ip {{ projo_netbird_range }}
+	abort @outside
+	reverse_proxy projo-admin:3000
+}

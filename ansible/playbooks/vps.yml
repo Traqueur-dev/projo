@@ -5,3 +5,4 @@
   roles:
     - { role: site, tags: site }
     - { role: uptime, tags: uptime }
+    - { role: admin, tags: admin }

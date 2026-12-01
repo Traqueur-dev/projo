@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+# Jellyfin, Seerr, Sonarr, Radarr, qBittorrent and the rest join when the home server is up
+- Projo:
+    - Page d'accueil:
+        href: https://{{ projo_domain }}
+        description: Ce que voient les proches
+        siteMonitor: https://{{ projo_domain }}
+    - Uptime Kuma:
+        href: http://{{ projo_uptime_host }}
+        description: Sondes et alertes Discord
+        siteMonitor: http://projo-uptime-kuma:3001

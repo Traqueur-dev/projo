@@ -1,8 +1,12 @@
 - name: Check that the host gives what the role needs
   ansible.builtin.assert:
     that:
-      - projo_vps_netbird_ip is defined
-    fail_msg: set projo_vps_netbird_ip, the host's address in the NetBird network
+      - projo_uptime_host is defined
+      - projo_netbird_range is defined
+      - projo_edge_network is defined
+      - projo_edge_sites_dir is defined
+      - projo_edge_container is defined
+    fail_msg: set projo_uptime_host, projo_netbird_range and the projo_edge_* values of the host
 
 - name: Create the Uptime Kuma directories
   ansible.builtin.file:
@@ -21,6 +25,13 @@
     dest: "{{ projo_dir }}/uptime/compose.yml"
     mode: "0644"
   notify: Restart uptime
+
+- name: Give the shared Caddy Uptime Kuma's private site
+  ansible.builtin.template:
+    src: projo-uptime.caddy.j2
+    dest: "{{ projo_edge_sites_dir }}/projo-uptime.caddy"
+    mode: "0644"
+  notify: Reload edge for uptime
 
 - name: Start Uptime Kuma
   community.docker.docker_compose_v2:

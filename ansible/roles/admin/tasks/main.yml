@@ -1,0 +1,53 @@
+- name: Check that the host gives what the role needs
+  ansible.builtin.assert:
+    that:
+      - projo_admin_host is defined
+      - projo_uptime_host is defined
+      - projo_domain is defined
+      - projo_netbird_range is defined
+      - projo_edge_network is defined
+      - projo_edge_sites_dir is defined
+      - projo_edge_container is defined
+    fail_msg: set projo_admin_host, projo_uptime_host, projo_domain, projo_netbird_range and the projo_edge_* values
+
+- name: Create the admin page directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ projo_dir }}/admin"
+    - "{{ projo_dir }}/admin/config"
+
+# Homepage writes its logs next to these files, so the directory stays writable
+- name: Write the admin page's configuration
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ projo_dir }}/admin/config/{{ item }}"
+    mode: "0644"
+  loop: [settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml]
+  notify: Restart admin
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/admin/compose.yml"
+    mode: "0644"
+  notify: Restart admin
+
+- name: Give the shared Caddy the admin page's private site
+  ansible.builtin.template:
+    src: projo-admin.caddy.j2
+    dest: "{{ projo_edge_sites_dir }}/projo-admin.caddy"
+    mode: "0644"
+  notify: Reload edge for admin
+
+- name: Start the admin page
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/admin"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"

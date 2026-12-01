@@ -28,5 +28,6 @@ l'inventaire. Le rôle `site` refuse de continuer si le dossier des sites n'exis
 Sur le VPS, Projo dépose `projo.caddy` dans ce dossier et lance `projo-site`, un petit Caddy qui sert `site/` en lecture
 seule sur le réseau partagé.
 
-Uptime Kuma tourne aussi sur le VPS, mais n'écoute que sur son adresse NetBird (`projo_vps_netbird_ip`) : il n'est
-joignable que depuis nos appareils du réseau NetBird, sur le port 3001.
+Deux sites privés passent aussi par le Caddy commun, en HTTP et réservés aux adresses NetBird (`projo_netbird_range`) :
+`http://admin.projo.internal`, la page d'admin (Homepage), et `http://uptime.projo.internal`, Uptime Kuma. Leurs noms
+sont des enregistrements A de la zone privée `projo.internal` de NetBird, vers l'adresse NetBird du VPS.

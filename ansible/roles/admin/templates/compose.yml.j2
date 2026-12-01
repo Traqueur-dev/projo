@@ -1,0 +1,19 @@
+# {{ ansible_managed }}
+name: projo-admin
+
+services:
+  homepage:
+    image: "ghcr.io/gethomepage/homepage:{{ projo_homepage_version }}"
+    # The shared Caddy reaches it by this name
+    container_name: projo-admin
+    restart: unless-stopped
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: "{{ projo_admin_host }}"
+    volumes:
+      - {{ projo_dir }}/admin/config:/app/config
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true

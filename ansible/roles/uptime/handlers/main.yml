@@ -3,3 +3,7 @@
     project_src: "{{ projo_dir }}/uptime"
     state: restarted
   ignore_errors: "{{ ansible_check_mode }}"    # a dry run on a fresh host has not created the project
+
+- name: Reload edge for uptime
+  ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
+  changed_when: true

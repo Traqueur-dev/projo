@@ -8,7 +8,10 @@ projo_edge_container: edge-caddy
 
 projo_caddy_version: "2.11.9"
 
-# The host's address in the NetBird network: admin tools listen on it only
-projo_vps_netbird_ip: 100.119.187.216
+# Private sites, only for our NetBird devices: their names live in NetBird's projo.internal zone
+projo_netbird_range: 100.119.0.0/16
+projo_admin_host: admin.projo.internal
+projo_uptime_host: uptime.projo.internal
 
 projo_uptime_kuma_version: "2"
+projo_homepage_version: "v2.2.0"

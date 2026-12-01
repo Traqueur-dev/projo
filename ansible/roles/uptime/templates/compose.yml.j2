@@ -4,13 +4,14 @@ name: projo-uptime
 services:
   uptime-kuma:
     image: "louislam/uptime-kuma:{{ projo_uptime_kuma_version }}"
+    # The shared Caddy reaches it by this name; it reaches the home server through the host's NetBird tunnel
     container_name: projo-uptime-kuma
     restart: unless-stopped
-    # On the host's network so that it listens on the NetBird address only, and reaches the home server through the
-    # tunnel; if NetBird is not up yet at boot, it exits and Docker starts it again
-    network_mode: host
-    environment:
-      UPTIME_KUMA_HOST: "{{ projo_vps_netbird_ip }}"
-      UPTIME_KUMA_PORT: "3001"
     volumes:
       - {{ projo_dir }}/uptime/data:/app/data
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true
