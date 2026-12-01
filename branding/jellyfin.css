@@ -223,7 +223,19 @@ body:not(.dashboardDocument) .detailButton.btnPlay {
 body:not(.dashboardDocument) .button-link,
 body:not(.dashboardDocument) .inputLabelFocused,
 body:not(.dashboardDocument) .selectLabelFocused { color: var(--projo-accent) !important; }
-body:not(.dashboardDocument) .detailButton { border-radius: 50%; }
+/* Detail page: every action is a raised circle like the play button, hollowed under the pointer */
+body:not(.dashboardDocument) .detailButton {
+  border-radius: 50%;
+  margin: 0 0.35em;
+  background: var(--projo-bg);
+  box-shadow: var(--projo-raised-sm);
+  transition: box-shadow 0.2s ease;
+}
+body:not(.dashboardDocument) .detailButton:hover { box-shadow: var(--projo-inset); }
+body:not(.dashboardDocument) .detailButton.btnPlay:hover { box-shadow: var(--projo-raised-sm); filter: brightness(1.08); }
+/* Film logos are mostly white: a soft dark halo keeps them readable on the light surface */
+body:not(.dashboardDocument) .detailLogo { filter: drop-shadow(0 2px 6px rgba(43, 31, 61, 0.55)); }
+html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) .detailLogo { filter: none; }
 body:not(.dashboardDocument) .detailButton-content { color: var(--projo-text); }
 body:not(.dashboardDocument) .ratingbutton-icon-withrating,
 body:not(.dashboardDocument) .playstatebutton-icon-played { color: var(--projo-accent) !important; }
