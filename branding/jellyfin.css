@@ -155,7 +155,14 @@ body:not(.dashboardDocument) .card:focus .cardBox:not(.visualCardBox) .cardScala
   outline: 3px solid var(--projo-accent);
   outline-offset: 3px;
 }
-body:not(.dashboardDocument) .cardOverlayContainer { border-radius: 18px; }
+body:not(.dashboardDocument) .cardOverlayContainer,
+body:not(.dashboardDocument) .blurhash-canvas { border-radius: 18px; }
+/* Behind each picture Jellyfin keeps a near-black, almost square pad with a black shadow: it showed in the corners */
+body:not(.dashboardDocument) .cardBox:not(.visualCardBox) .cardPadder {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 18px;
+}
 body:not(.dashboardDocument) .defaultCardBackground1,
 body:not(.dashboardDocument) .defaultCardBackground2,
 body:not(.dashboardDocument) .defaultCardBackground3,
