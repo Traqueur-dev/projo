@@ -3,6 +3,7 @@ projo_dir: /srv/projo
 projo_jellyfin_css: "{{ playbook_dir }}/../../branding/jellyfin.css"
 # The web app's settings, with only the two Projo themes to choose from
 projo_jellyfin_web_config: "{{ playbook_dir }}/../../branding/jellyfin-web-config.json"
+# Markdown: Jellyfin turns it into a link
 projo_jellyfin_login_disclaimer: >-
   Projo est notre serveur, entre amis et en famille. Un souci, une question ou un film à demander ?
-  Passe par la page d'accueil ou écris-nous.
+  Passe par [la page d'accueil](https://{{ projo_domain }}) ou écris-nous.

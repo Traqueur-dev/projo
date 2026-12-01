@@ -5,11 +5,12 @@
       - projo_jellyfin_version is defined
       - projo_jellyfin_host is defined
       - projo_jellyfin_upstream is defined
+      - projo_domain is defined
       - projo_netbird_range is defined
       - projo_edge_network is defined
       - projo_edge_sites_dir is defined
       - projo_edge_container is defined
-    fail_msg: set projo_jellyfin_version, projo_jellyfin_host, projo_jellyfin_upstream, projo_netbird_range and the projo_edge_* values
+    fail_msg: set projo_jellyfin_version, projo_jellyfin_host, projo_jellyfin_upstream, projo_domain, projo_netbird_range and the projo_edge_* values
 
 - name: Create the Jellyfin directories
   ansible.builtin.file:

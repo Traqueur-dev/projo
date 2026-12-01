@@ -296,12 +296,21 @@ body:not(.dashboardDocument) .checkboxOutline { border-color: var(--projo-muted)
 /* ---------- Login page: a raised card around the form, the message under it ---------- */
 body:not(.dashboardDocument) #loginPage .manualLoginForm,
 body:not(.dashboardDocument) #loginPage .visualLoginForm {
-  max-width: 26em;
+  box-sizing: border-box;
+  max-width: 30em;
   padding: 2em;
   border-radius: 28px;
   background: var(--projo-bg);
   box-shadow: var(--projo-raised);
 }
+/* The other buttons (quick connect, forgotten password) line up under the card, at its width */
+body:not(.dashboardDocument) #loginPage .readOnlyContent {
+  box-sizing: border-box;
+  max-width: 30em;
+  margin: 1.8em auto 0 !important;
+  padding: 0 0.4em;
+}
+body:not(.dashboardDocument) #loginPage .readOnlyContent .raised { margin: 0 0 1em; }
 body:not(.dashboardDocument) #loginPage .loginDisclaimer {
   color: var(--projo-muted);
   max-width: 30em;
