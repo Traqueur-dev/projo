@@ -4,6 +4,16 @@
     state: restarted
   ignore_errors: "{{ ansible_check_mode }}"    # a dry run on a fresh host has not created the project
 
+# Homepage ships its page prebuilt without our settings (title, theme, language) and only rebuilds it on request,
+# so every new or restarted container needs this once
+- name: Refresh admin page
+  ansible.builtin.command: docker exec projo-admin wget -qO- http://127.0.0.1:3000/api/revalidate
+  register: projo_admin_refresh
+  until: projo_admin_refresh.rc == 0
+  retries: 10
+  delay: 3
+  changed_when: true
+
 - name: Reload edge for admin
   ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
   changed_when: true

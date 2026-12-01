@@ -28,14 +28,15 @@
     dest: "{{ projo_dir }}/admin/config/{{ item }}"
     mode: "0644"
   loop: [settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml]
-  notify: Restart admin
+  notify: [Restart admin, Refresh admin page]
 
 - name: Write compose.yml
   ansible.builtin.template:
     src: compose.yml.j2
     dest: "{{ projo_dir }}/admin/compose.yml"
     mode: "0644"
-  notify: Restart admin
+  # compose up below recreates the container when this changes
+  notify: Refresh admin page
 
 - name: Give the shared Caddy the admin page's private site
   ansible.builtin.template:

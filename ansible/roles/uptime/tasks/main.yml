@@ -24,7 +24,7 @@
     src: compose.yml.j2
     dest: "{{ projo_dir }}/uptime/compose.yml"
     mode: "0644"
-  notify: Restart uptime
+  # compose up below recreates the container when this changes
 
 - name: Give the shared Caddy Uptime Kuma's private site
   ansible.builtin.template:
