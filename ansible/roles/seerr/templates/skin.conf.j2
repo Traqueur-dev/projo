@@ -1,0 +1,93 @@
+# {{ ansible_managed }}
+# Projo's colours for Seerr: between the shared Caddy and Seerr, rewrites Tailwind's grey, indigo and purple shades in
+# its pages and stylesheets, and adds branding/seerr.css (fonts, logo). Seerr itself is left untouched.
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 8080;
+
+    # Docker's resolver, looked up at each request: Seerr may start after this, or live elsewhere later
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $seerr http://{{ projo_seerr_upstream }};
+
+    location = /projo-skin/seerr.css {
+        alias /projo-skin/seerr.css;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /logo_full.svg {
+        alias /projo-skin/logo_full.svg;
+        add_header Cache-Control "no-cache";
+    }
+
+    location / {
+        proxy_pass $seerr;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        # Rewriting needs the plain text, not a compressed answer
+        proxy_set_header Accept-Encoding "";
+
+        sub_filter_once off;
+        sub_filter_types text/css;
+        sub_filter '</head>' '<link rel="stylesheet" href="/projo-skin/seerr.css"></head>';
+        sub_filter '3 7 18' '22 16 30';    # gray-950
+        sub_filter '17 24 39' '33 24 45';    # gray-900
+        sub_filter '31 41 55' '43 32 56';    # gray-800
+        sub_filter '55 65 81' '60 45 78';    # gray-700
+        sub_filter '75 85 99' '84 66 106';    # gray-600
+        sub_filter '107 114 128' '128 110 155';    # gray-500
+        sub_filter '156 163 175' '196 181 218';    # gray-400
+        sub_filter '209 213 219' '222 211 238';    # gray-300
+        sub_filter '229 231 235' '243 236 255';    # gray-200
+        sub_filter '243 244 246' '248 244 255';    # gray-100
+        sub_filter '249 250 251' '252 250 255';    # gray-50
+        sub_filter '30 27 75' '40 24 78';    # indigo-950
+        sub_filter '49 46 129' '62 36 118';    # indigo-900
+        sub_filter '55 48 163' '84 48 160';    # indigo-800
+        sub_filter '67 56 202' '107 63 196';    # indigo-700
+        sub_filter '79 70 229' '124 77 219';    # indigo-600
+        sub_filter '99 102 241' '160 112 235';    # indigo-500
+        sub_filter '129 140 248' '201 163 255';    # indigo-400
+        sub_filter '165 180 252' '214 188 255';    # indigo-300
+        sub_filter '199 210 254' '226 207 255';    # indigo-200
+        sub_filter '224 231 255' '240 228 255';    # indigo-100
+        sub_filter '238 242 255' '248 242 255';    # indigo-50
+        sub_filter '126 34 206' '125 70 200';    # purple-700
+        sub_filter '147 51 234' '150 90 230';    # purple-600
+        sub_filter '168 85 247' '180 120 245';    # purple-500
+        sub_filter '192 132 252' '214 170 255';    # purple-400
+        sub_filter '#030712' '#16101e';
+        sub_filter '#111827' '#21182d';
+        sub_filter '#1f2937' '#2b2038';
+        sub_filter '#374151' '#3c2d4e';
+        sub_filter '#4b5563' '#54426a';
+        sub_filter '#6b7280' '#806e9b';
+        sub_filter '#9ca3af' '#c4b5da';
+        sub_filter '#d1d5db' '#ded3ee';
+        sub_filter '#e5e7eb' '#f3ecff';
+        sub_filter '#f3f4f6' '#f8f4ff';
+        sub_filter '#f9fafb' '#fcfaff';
+        sub_filter '#1e1b4b' '#28184e';
+        sub_filter '#312e81' '#3e2476';
+        sub_filter '#3730a3' '#5430a0';
+        sub_filter '#4338ca' '#6b3fc4';
+        sub_filter '#4f46e5' '#7c4ddb';
+        sub_filter '#6366f1' '#a070eb';
+        sub_filter '#818cf8' '#c9a3ff';
+        sub_filter '#a5b4fc' '#d6bcff';
+        sub_filter '#c7d2fe' '#e2cfff';
+        sub_filter '#e0e7ff' '#f0e4ff';
+        sub_filter '#eef2ff' '#f8f2ff';
+        sub_filter '#7e22ce' '#7d46c8';
+        sub_filter '#9333ea' '#965ae6';
+        sub_filter '#a855f7' '#b478f5';
+        sub_filter '#c084fc' '#d6aaff';
+    }
+}

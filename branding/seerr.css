@@ -1,0 +1,20 @@
+/* Projo for Seerr: the colours are rewritten on the way (ansible/roles/seerr/templates/skin.conf.j2);
+   this adds the fonts and the section titles. Served by the projo-seerr-skin relay at /projo-skin/seerr.css. */
+
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap;
+  src: url("/projo-fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 500; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap;
+  src: url("/projo-fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+
+html, body, button, input, select, textarea {
+  font-family: "Nunito", system-ui, sans-serif !important;
+}
+
+.slider-title, .slider-title span, .header h1 {
+  font-family: "DM Serif Display", serif !important;
+  font-weight: 400 !important;
+}

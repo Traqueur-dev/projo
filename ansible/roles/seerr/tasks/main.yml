@@ -28,6 +28,32 @@
     group: "1000"
     mode: "0755"
 
+- name: Create the skin relay's directory
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/seerr/skin"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Give the skin relay Projo's stylesheet and logo
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ projo_dir }}/seerr/skin/{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - { src: "{{ projo_seerr_css }}", dest: seerr.css }
+    - { src: "{{ projo_seerr_logo }}", dest: logo_full.svg }
+  # Mounted as files: a replaced file stays invisible to a running container
+  notify: Restart seerr skin
+
+- name: Write the skin relay's configuration
+  ansible.builtin.template:
+    src: skin.conf.j2
+    dest: "{{ projo_dir }}/seerr/skin.conf"
+    mode: "0644"
+  notify: Restart seerr skin
+
 - name: Write compose.yml
   ansible.builtin.template:
     src: compose.yml.j2
