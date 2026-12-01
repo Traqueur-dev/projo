@@ -1,5 +1,5 @@
 # {{ ansible_managed }}
-# Projo's colours for Seerr: between the shared Caddy and Seerr, rewrites Tailwind's grey, indigo and purple shades in
+# Projo's colours for Seerr: between the shared Caddy and Seerr, rewrites Tailwind's grey, indigo, purple and blue shades in
 # its pages and stylesheets, and adds branding/seerr.css (fonts, logo). Seerr itself is left untouched.
 map $http_upgrade $connection_upgrade {
     default upgrade;
@@ -89,5 +89,24 @@ server {
         sub_filter '#9333ea' '#965ae6';
         sub_filter '#a855f7' '#b478f5';
         sub_filter '#c084fc' '#d6aaff';
+        # Blue (the FILM badges) becomes raspberry, so films and series stay apart
+        sub_filter '30 58 138' '100 16 52';    # blue-900
+        sub_filter '30 64 175' '128 20 66';    # blue-800
+        sub_filter '29 78 216' '158 24 80';    # blue-700
+        sub_filter '37 99 235' '190 34 99';    # blue-600
+        sub_filter '59 130 246' '216 62 124';    # blue-500
+        sub_filter '96 165 250' '236 112 162';    # blue-400
+        sub_filter '147 197 253' '244 164 200';    # blue-300
+        sub_filter '191 219 254' '250 204 225';    # blue-200
+        sub_filter '219 234 254' '253 228 240';    # blue-100
+        sub_filter '#1e3a8a' '#641034';
+        sub_filter '#1e40af' '#801442';
+        sub_filter '#1d4ed8' '#9e1850';
+        sub_filter '#2563eb' '#be2263';
+        sub_filter '#3b82f6' '#d83e7c';
+        sub_filter '#60a5fa' '#ec70a2';
+        sub_filter '#93c5fd' '#f4a4c8';
+        sub_filter '#bfdbfe' '#facce1';
+        sub_filter '#dbeafe' '#fde4f0';
     }
 }
