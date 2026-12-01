@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+# Plain HTTP: .internal is not forced to HTTPS, and NetBird already encrypts the traffic
+http://{{ projo_seerr_host }} {
+	# Only for our NetBird devices, even if someone sends this name to the public address
+	@outside not remote_ip {{ projo_netbird_range }}
+	abort @outside
+	# The container here for now; the home server's NetBird address once Seerr moves there
+	reverse_proxy {{ projo_seerr_upstream }}
+}

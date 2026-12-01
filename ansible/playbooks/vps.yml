@@ -6,4 +6,5 @@
     - { role: site, tags: site }
     - { role: uptime, tags: uptime }
     - { role: jellyfin, tags: jellyfin }
+    - { role: seerr, tags: seerr }
     - { role: admin, tags: admin }

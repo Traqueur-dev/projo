@@ -1,0 +1,30 @@
+# {{ ansible_managed }}
+name: projo-seerr
+
+services:
+  seerr:
+    image: "ghcr.io/seerr-team/seerr:{{ projo_seerr_version }}"
+    init: true
+    # The shared Caddy reaches it by this name
+    container_name: projo-seerr
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - {{ projo_dir }}/seerr/config:/app/config
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+      retries: 3
+    security_opt:
+      - no-new-privileges
+    cap_drop:
+      - ALL
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true

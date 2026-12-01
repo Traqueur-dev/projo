@@ -15,7 +15,11 @@ projo_uptime_host: uptime.projo.internal
 projo_jellyfin_host: jellyfin.projo.internal
 # Where the shared Caddy finds Jellyfin: the trial container now, the home server later (its NetBird address:8096)
 projo_jellyfin_upstream: projo-jellyfin:8096
+projo_seerr_host: seerr.projo.internal
+# Same as Jellyfin: the trial container now, the home server later (its NetBird address:5055)
+projo_seerr_upstream: projo-seerr:5055
 
 projo_uptime_kuma_version: "2"
 projo_homepage_version: "v2.2.0"
 projo_jellyfin_version: "10.11.11"
+projo_seerr_version: "v3.5.2"

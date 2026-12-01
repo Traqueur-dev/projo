@@ -1,0 +1,3 @@
+- name: Reload edge for seerr
+  ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
+  changed_when: true

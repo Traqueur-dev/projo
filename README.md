@@ -30,5 +30,6 @@ seule sur le réseau partagé.
 
 Deux sites privés passent aussi par le Caddy commun, en HTTP et réservés aux adresses NetBird (`projo_netbird_range`) :
 `http://admin.projo.internal`, la page d'admin (Homepage), `http://uptime.projo.internal`, Uptime Kuma, et
-`http://jellyfin.projo.internal`, un Jellyfin d'essai pour travailler le thème en attendant le mini-PC. Leurs noms
+`http://jellyfin.projo.internal` et `http://seerr.projo.internal`, un Jellyfin et un Seerr d'essai pour travailler le
+thème en attendant le mini-PC. Leurs noms
 sont des enregistrements A de la zone privée `projo.internal` de NetBird, vers l'adresse NetBird du VPS.
