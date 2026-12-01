@@ -7,6 +7,15 @@
 <meta name="description" content="Regarder des films et des séries, ou en demander un nouveau.">
 <meta name="theme-color" content="#ECE6F5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+// Light or dark before the first paint: the visitor's own choice if saved, otherwise the device's
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("projo-theme"); } catch (e) {}
+  var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();
+</script>
 <style>
 @font-face { font-family: "DM Serif Display"; src: url("/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("/fonts/nunito-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -17,8 +26,15 @@
   --text: #2B1F3D; --muted: #5A4D6E; --accent: #6B3FC4; --on-accent: #FFFFFF;
   --raised: 9px 9px 18px var(--dark), -9px -9px 18px var(--light);
   --sunken: inset 6px 6px 12px var(--dark), inset -6px -6px 12px var(--light);
+  --kernel: #C9A3FF; --cup: #6B3FC4;
   --serif: "DM Serif Display", Georgia, serif;
   --sans: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-theme="dark"] {
+  --bg: #2B2038; --dark: #1C1426; --light: #3C2D4E;
+  --text: #F3ECFF; --muted: #C4B5DA; --accent: #C9A3FF; --on-accent: #24163A;
+  --kernel: #F3E1FF; --cup: #C9A3FF;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 500; line-height: 1.5; }
@@ -28,6 +44,12 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 36px; line-height: 1; }
 .badge { width: 58px; height: 58px; border-radius: 50%; background: var(--bg); box-shadow: var(--raised); display: flex; align-items: center; justify-content: center; flex: none; }
+.tools { display: flex; align-items: center; gap: 16px; }
+.theme-toggle { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); box-shadow: var(--raised); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: box-shadow .2s ease; }
+.theme-toggle:hover { box-shadow: var(--sunken); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.theme-toggle .moon, html[data-theme="dark"] .theme-toggle .sun { display: none; }
+html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .domain { font-size: 14px; font-weight: 700; color: var(--muted); border-radius: 99px; padding: 8px 14px; box-shadow: var(--sunken); }
 main .wrap { display: flex; flex-direction: column; gap: 56px; padding-block: 32px 64px; }
 h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 82px); line-height: 1.02; max-width: 760px; }
@@ -42,7 +64,7 @@ h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44
 .card.primary { background: var(--accent); color: var(--on-accent); }
 .card.primary .icon { background: var(--accent); box-shadow: inset 4px 4px 8px rgba(0,0,0,.22), inset -4px -4px 8px rgba(255,255,255,.18); }
 .card.secondary { background: var(--bg); color: var(--text); }
-.card.secondary .icon { box-shadow: var(--sunken); }
+.card.secondary .icon { box-shadow: var(--sunken); color: var(--accent); }
 .card.secondary .desc { color: var(--muted); }
 .card.secondary .link { color: var(--accent); }
 .hint { margin: 22px 0 0; font-size: 15px; color: var(--muted); border-radius: 18px; padding: 14px 18px; box-shadow: var(--sunken); }
@@ -62,10 +84,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <header>
   <div class="wrap">
     <div class="brand">
-      <span class="badge"><svg width="32" viewBox="0 0 44 48" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="#C9A3FF"/><circle cx="22" cy="9" r="8" fill="#C9A3FF"/><circle cx="31" cy="13" r="7" fill="#C9A3FF"/><path d="M6 16h32l-4 30H10z" fill="#6B3FC4"/><path d="M16 16l1 30M28 16l-1 30" stroke="#ECE6F5" stroke-width="3"/></svg></span>
+      <span class="badge"><svg width="32" viewBox="0 0 44 48" aria-hidden="true"><circle cx="13" cy="13" r="7" style="fill:var(--kernel)"/><circle cx="22" cy="9" r="8" style="fill:var(--kernel)"/><circle cx="31" cy="13" r="7" style="fill:var(--kernel)"/><path d="M6 16h32l-4 30H10z" style="fill:var(--cup)"/><path d="M16 16l1 30M28 16l-1 30" style="stroke:var(--bg)" stroke-width="3"/></svg></span>
       projo
     </div>
-    <span class="domain">projo.ladwein.dev</span>
+    <div class="tools">
+      <span class="domain">projo.ladwein.dev</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer en thème sombre">
+        <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -85,7 +113,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <span class="link" id="watch-link">jellyfin.ladwein.dev →</span>
         </a>
         <a class="card secondary" href="https://seerr.ladwein.dev">
-          <span class="icon"><svg width="30" height="30" viewBox="0 0 44 44" fill="none" stroke="#6B3FC4" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M22 13v18M13 22h18"/></svg></span>
+          <span class="icon"><svg width="30" height="30" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M22 13v18M13 22h18"/></svg></span>
           <span class="title">Demander</span>
           <span class="desc">Un film ou une série qui manque ? Cherchez-le, demandez-le, on vous prévient quand il est là.</span>
           <span class="link">seerr.ladwein.dev →</span>
@@ -114,6 +142,24 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </footer>
 
 <script>
+// The sun/moon button: switches, remembers the choice on this device, keeps the browser bar's colour in step
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(theme) {
+    root.dataset.theme = theme;
+    meta.content = theme === "dark" ? "#2B2038" : "#ECE6F5";
+    button.setAttribute("aria-label", theme === "dark" ? "Passer en thème clair" : "Passer en thème sombre");
+  }
+  apply(root.dataset.theme);
+  button.addEventListener("click", function () {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("projo-theme", next); } catch (e) {}
+  });
+})();
+
 // Adapts the "Regarder" card to the device; without the script, every link opens the web client
 (function () {
   var web = "https://jellyfin.ladwein.dev";
