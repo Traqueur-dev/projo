@@ -6,8 +6,17 @@ proches. Ce dépôt contient tout ce qui fait Projo : son déploiement, sa page 
 | Dossier | Contenu |
 |---|---|
 | `site/` | la page d'accueil, en HTML statique, servie sur `projo.ladwein.dev` |
-| `branding/` | le logo et ses déclinaisons |
+| `branding/` | le logo, et les thèmes de Jellyfin et de Seerr |
+| `docs/` | le schéma de l'architecture |
 | `ansible/` | le déploiement : l'inventaire `vps` (la façade publique) ; plus tard l'inventaire du serveur de l'appart |
+
+## L'architecture
+
+![Le frontal public et le serveur maison, reliés par un tunnel NetBird](docs/architecture.svg)
+
+Projo tient sur deux machines : un frontal, seul visible d'Internet, et un serveur maison, derrière la box, que rien
+n'expose. Le schéma ne nomme ni hôte ni domaine : ils vivent dans `ansible/inventories/<hôte>/`, si bien que Projo se
+réinstalle ailleurs en changeant seulement les inventaires.
 
 ## Déployer
 

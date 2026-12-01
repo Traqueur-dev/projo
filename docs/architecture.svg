@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" role="img"><defs><marker id="pub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B3FC4"/></marker><marker id="priv" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B98AF0"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b1430" flood-opacity="0.10"/></filter></defs><rect width="1240" height="900" rx="22" fill="#F3EFF9"/><g transform="translate(40,30) scale(1.15)"><circle cx="13" cy="13" r="7" fill="#C9A3FF"/><circle cx="22" cy="9" r="8" fill="#C9A3FF"/><circle cx="31" cy="13" r="7" fill="#C9A3FF"/><path d="M6 16h32l-4 30H10z" fill="#6B3FC4"/><path d="M16 16l1 30M28 16l-1 30" stroke="#F3EFF9" stroke-width="3"/></g>
+<text x="100" y="62" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="800" fill="#2B1F3D" text-anchor="start">Projo</text>
+<text x="100" y="88" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#6A5D80" text-anchor="start">Deux machines et un tunnel. Ce schéma ne nomme ni hôte ni domaine : ils vivent dans les inventaires.</text>
+<path d="M870,120 L914,120" fill="none" stroke="#6B3FC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pub)"/>
+<text x="924" y="125" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#2B1F3D" text-anchor="start">HTTPS public</text>
+<path d="M1040,120 L1084,120" fill="none" stroke="#B98AF0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
+<text x="1094" y="125" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#2B1F3D" text-anchor="start">privé, NetBird</text>
+<rect x="30" y="230" width="190" height="112" rx="14" fill="#FFFFFF" stroke="#DDD3EC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="30" y="230" width="6" height="112" rx="3" fill="#6B3FC4" stroke="none" stroke-width="1.5" />
+<text x="52" y="266" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B1F3D" text-anchor="start">Les proches</text>
+<text x="52" y="292" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="start">navigateur, télé,</text>
+<text x="52" y="312" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="start">appli Jellyfin</text>
+<rect x="30" y="600" width="190" height="112" rx="14" fill="#FFFFFF" stroke="#DDD3EC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="30" y="600" width="6" height="112" rx="3" fill="#B98AF0" stroke="none" stroke-width="1.5" />
+<text x="52" y="636" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B1F3D" text-anchor="start">Nos appareils</text>
+<text x="52" y="662" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="start">PC, téléphone,</text>
+<text x="52" y="682" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="start">dans NetBird</text>
+<rect x="262" y="150" width="430" height="700" rx="24" fill="#FFFFFF" stroke="#DDD3EC" stroke-width="1.5" filter="url(#sh)"/>
+<text x="288" y="192" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="800" fill="#2B1F3D" text-anchor="start">Le frontal</text>
+<text x="666" y="192" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6B3FC4" text-anchor="end">inventories/vps</text>
+<rect x="288" y="208" width="36" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="306.0" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">VPS</text>
+<rect x="332" y="208" width="57" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="360.5" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">2 vCPU</text>
+<rect x="397" y="208" width="71" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="432.5" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">8 Go RAM</text>
+<rect x="476" y="208" width="57" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="504.5" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">Debian</text>
+<rect x="541" y="208" width="92" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="587.0" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">IP publique</text>
+<text x="288" y="258" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start" font-style="italic">La seule machine vue d'Internet.</text>
+<rect x="284" y="280" width="386" height="96" rx="16" fill="#EFE8FA" stroke="#6B3FC4" stroke-width="1.4" />
+<text x="304" y="312" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#6B3FC4" text-anchor="start">Caddy commun</text>
+<text x="304" y="335" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">fourni par le socle du VPS : on y dépose</text>
+<text x="304" y="355" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">nos fichiers .caddy, il gère les certificats</text>
+<rect x="284" y="394" width="386" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="300" y="421" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Page d'accueil</text>
+<text x="300" y="442" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">un lien pour regarder, un pour demander</text>
+<text x="656" y="421" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">site</text>
+<rect x="602" y="430" width="54" height="21" rx="10.5" fill="#6B3FC422" stroke="none" stroke-width="1.5" />
+<text x="629.0" y="443" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B3FC4" text-anchor="middle">public</text>
+<rect x="284" y="468" width="386" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="300" y="495" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Relais vers la maison</text>
+<text x="300" y="516" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">jellyfin et seerr du domaine public</text>
+<rect x="602" y="504" width="54" height="21" rx="10.5" fill="#6B3FC422" stroke="none" stroke-width="1.5" />
+<text x="629.0" y="517" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B3FC4" text-anchor="middle">public</text>
+<rect x="284" y="542" width="386" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="300" y="569" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Page d'admin</text>
+<text x="300" y="590" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">Homepage, l'état de tout</text>
+<text x="656" y="569" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">admin</text>
+<rect x="609" y="578" width="47" height="21" rx="10.5" fill="#B98AF022" stroke="none" stroke-width="1.5" />
+<text x="632.5" y="591" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#B98AF0" text-anchor="middle">privé</text>
+<rect x="284" y="616" width="386" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="300" y="643" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Uptime Kuma</text>
+<text x="300" y="664" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">sondes et alertes Discord</text>
+<text x="656" y="643" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">uptime</text>
+<rect x="609" y="652" width="47" height="21" rx="10.5" fill="#B98AF022" stroke="none" stroke-width="1.5" />
+<text x="632.5" y="665" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#B98AF0" text-anchor="middle">privé</text>
+<rect x="284" y="690" width="386" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="300" y="717" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Thème de Seerr</text>
+<text x="300" y="738" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">relais qui recolore ses pages</text>
+<text x="656" y="717" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">seerr</text>
+<rect x="602" y="726" width="54" height="21" rx="10.5" fill="#6B3FC422" stroke="none" stroke-width="1.5" />
+<text x="629.0" y="739" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B3FC4" text-anchor="middle">public</text>
+<rect x="284" y="764" width="386" height="64" rx="14" fill="#F7F5FA" stroke="#9A8FB0" stroke-width="1.5" stroke-dasharray="6 5" />
+<text x="300" y="791" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#6A5D80" text-anchor="start">Wizarr</text>
+<text x="300" y="812" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">invitations pour les proches</text>
+<rect x="609" y="800" width="47" height="21" rx="10.5" fill="#9A8FB022" stroke="none" stroke-width="1.5" />
+<text x="632.5" y="813" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#9A8FB0" text-anchor="middle">prévu</text>
+<rect x="790" y="150" width="420" height="700" rx="24" fill="#FFFFFF" stroke="#DDD3EC" stroke-width="1.5" filter="url(#sh)"/>
+<text x="816" y="192" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="800" fill="#2B1F3D" text-anchor="start">Le serveur maison</text>
+<text x="1184" y="192" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6B3FC4" text-anchor="end">inventories/minipc</text>
+<rect x="816" y="208" width="85" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="858.5" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">Intel N150</text>
+<rect x="909" y="208" width="78" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="948.0" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">16 Go RAM</text>
+<rect x="995" y="208" width="85" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="1037.5" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">SSD 512 Go</text>
+<rect x="1088" y="208" width="92" height="22" rx="11.0" fill="#EFE8FA" stroke="none" stroke-width="1.5" />
+<text x="1134.0" y="222" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B3FC4" text-anchor="middle">disque 4 To</text>
+<text x="816" y="258" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start" font-style="italic">Derrière la box : aucun port ouvert chez nous.</text>
+<rect x="812" y="280" width="376" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="828" y="307" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Jellyfin</text>
+<text x="828" y="328" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">la vidéothèque, avec le thème Projo</text>
+<text x="1174" y="307" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">jellyfin</text>
+<rect x="812" y="354" width="376" height="64" rx="14" fill="#FBF9FE" stroke="#DDD3EC" stroke-width="1.5" />
+<text x="828" y="381" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B1F3D" text-anchor="start">Seerr</text>
+<text x="828" y="402" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">les demandes de films et de séries</text>
+<text x="1174" y="381" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B3FC4" text-anchor="end">seerr</text>
+<rect x="812" y="464" width="376" height="64" rx="14" fill="#F7F5FA" stroke="#9A8FB0" stroke-width="1.5" stroke-dasharray="6 5" />
+<text x="828" y="491" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#6A5D80" text-anchor="start">Sonarr, Radarr, Prowlarr</text>
+<text x="828" y="512" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">trouvent ce qui est demandé</text>
+<rect x="1127" y="500" width="47" height="21" rx="10.5" fill="#9A8FB022" stroke="none" stroke-width="1.5" />
+<text x="1150.5" y="513" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#9A8FB0" text-anchor="middle">prévu</text>
+<rect x="812" y="538" width="376" height="64" rx="14" fill="#F7F5FA" stroke="#9A8FB0" stroke-width="1.5" stroke-dasharray="6 5" />
+<text x="828" y="565" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#6A5D80" text-anchor="start">Client de téléchargement</text>
+<text x="828" y="586" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">récupère les fichiers</text>
+<rect x="1127" y="574" width="47" height="21" rx="10.5" fill="#9A8FB022" stroke="none" stroke-width="1.5" />
+<text x="1150.5" y="587" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#9A8FB0" text-anchor="middle">prévu</text>
+<rect x="812" y="612" width="376" height="64" rx="14" fill="#F7F5FA" stroke="#9A8FB0" stroke-width="1.5" stroke-dasharray="6 5" />
+<text x="828" y="639" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#6A5D80" text-anchor="start">Stockage</text>
+<text x="828" y="660" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">le disque de 4 To, monté et surveillé</text>
+<rect x="1127" y="648" width="47" height="21" rx="10.5" fill="#9A8FB022" stroke="none" stroke-width="1.5" />
+<text x="1150.5" y="661" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#9A8FB0" text-anchor="middle">prévu</text>
+<rect x="812" y="686" width="376" height="64" rx="14" fill="#F7F5FA" stroke="#9A8FB0" stroke-width="1.5" stroke-dasharray="6 5" />
+<text x="828" y="713" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#6A5D80" text-anchor="start">Sauvegardes</text>
+<text x="828" y="734" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6A5D80" text-anchor="start">configurations, hors de la machine</text>
+<rect x="1127" y="722" width="47" height="21" rx="10.5" fill="#9A8FB022" stroke="none" stroke-width="1.5" />
+<text x="1150.5" y="735" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#9A8FB0" text-anchor="middle">prévu</text>
+<text x="814" y="452" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="800" fill="#9A8FB0" text-anchor="start">Ensuite</text>
+<rect x="700" y="300" width="82" height="400" rx="41" fill="#E6DCF6" stroke="none" stroke-width="1.5" />
+<text x="741" y="615" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="800" fill="#6B3FC4" text-anchor="middle" transform="rotate(-90 741 615)">tunnel NetBird chiffré</text>
+<path d="M670,500 L741,500 L741,312 L810,312" fill="none" stroke="#B98AF0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
+<path d="M741,386 L810,386" fill="none" stroke="#B98AF0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
+<path d="M220,286 L284,328" fill="none" stroke="#6B3FC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pub)"/>
+<path d="M220,656 L284,656" fill="none" stroke="#B98AF0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
+<text x="620" y="880" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="middle" font-style="italic">Aujourd'hui, Jellyfin et Seerr tournent en essai sur le frontal ; ils passeront à la maison sans changer d'adresse.</text></svg>
