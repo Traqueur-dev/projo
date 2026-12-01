@@ -134,6 +134,8 @@ body:not(.dashboardDocument) .emby-tab-button-selection-bar { display: none; }
 /* ---------- Cards: rounded, raised, a little lift on hover ---------- */
 /* Card rows scroll sideways and clip whatever passes their top edge: room for the cards' raised shadow */
 body:not(.dashboardDocument) .emby-scroller { padding-top: 1.2em; }
+/* Each card also clips its own painting to its box, which cut the light shadow above the picture */
+body:not(.dashboardDocument) .card { contain: layout style !important; }
 
 body:not(.dashboardDocument) .cardScalable,
 body:not(.dashboardDocument) .cardImageContainer {
