@@ -92,13 +92,16 @@ body:not(.dashboardDocument) .pageTitleWithDefaultLogo::after {
   line-height: 1;
 }
 
-/* Header buttons stay flat on the bar and hollow out under the pointer: a raised shadow gets clipped by the bar's edges */
+/* Header buttons: raised circles like the tabs, hollowed under the pointer */
 body:not(.dashboardDocument) .headerButton {
   border-radius: 50%;
+  margin: 0 0.45em;
   color: var(--projo-text) !important;
-  background: transparent !important;
-  box-shadow: none;
+  background: var(--projo-bg) !important;
+  box-shadow: var(--projo-raised-sm) !important;
+  transition: box-shadow 0.2s ease;
 }
+body:not(.dashboardDocument) .headerButton:hover { box-shadow: var(--projo-inset) !important; }
 body:not(.dashboardDocument) .headerRight { padding-right: 0.4em; }
 
 /* Tabs (Accueil, Favoris, Films…): raised pills, the active one filled; the track leaves room for their shadows */
@@ -129,6 +132,9 @@ body:not(.dashboardDocument) .emby-tab-button-selection-bar { display: none; }
 }
 
 /* ---------- Cards: rounded, raised, a little lift on hover ---------- */
+/* Card rows scroll sideways and clip whatever passes their top edge: room for the cards' raised shadow */
+body:not(.dashboardDocument) .emby-scroller { padding-top: 1.2em; }
+
 body:not(.dashboardDocument) .cardScalable,
 body:not(.dashboardDocument) .cardImageContainer {
   border-radius: 18px !important;
