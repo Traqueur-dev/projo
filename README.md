@@ -18,6 +18,25 @@ Projo tient sur deux machines : un frontal, seul visible d'Internet, et un serve
 n'expose. Le schéma ne nomme ni hôte ni domaine : ils vivent dans `ansible/inventories/<hôte>/`, si bien que Projo se
 réinstalle ailleurs en changeant seulement les inventaires.
 
+## Garde-fous pour la vidéo
+
+Décidés le 1er décembre 2026, à appliquer à l'arrivée du serveur maison :
+
+- **À l'appart, la vidéo ne passe jamais par le frontal.** Un DNS local sur le serveur maison (AdGuard Home, par exemple)
+  répond que `jellyfin.<domaine>` est le serveur maison lui-même ; dehors, le DNS public répond le frontal. La même
+  adresse marche partout, au plus court. Le serveur maison a son propre certificat pour ce nom, obtenu par Cloudflare
+  sans ouvrir de port. À l'appart, on lit le fichier d'origine, sans limite, même en remux 4K (deux flux au plus).
+- **Dehors, une limite de débit d'environ 10 Mbps par utilisateur** (Jellyfin, lecture à distance) : du 1080p propre,
+  ce qui suffit sur un téléphone. Au-dessus, le serveur maison transcode en matériel. La limite peut se lever pour un
+  compte précis.
+- **Le frontal relaie, il ne transcode pas.** Son forfait actuel donne 8 To par mois et environ 300 Mbps ; au-delà de
+  8 To, son débit tombe à 10 Mbps. On suit le volume dans le panneau de l'hébergeur les premiers mois.
+- **Plan B si le frontal ne suffit plus :** baisser la limite, prendre un forfait plus gros, et seulement ensuite
+  servir Jellyfin directement depuis la maison, ce qui expose la box et demande de durcir le serveur maison.
+
+Avec ces réglages, en comptant chaque flux deux fois sur le frontal (entrée et sortie, par prudence), le forfait tient
+environ 880 heures de visionnage à distance par mois, et une trentaine de flux à distance en même temps.
+
 ## Déployer
 
 Depuis WSL, dans `~/projo/ansible` (jamais depuis un disque Windows : Ansible y ignore `ansible.cfg`) :
