@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+name: projo
+
+services:
+  site:
+    image: "caddy:{{ projo_caddy_version }}"
+    # The shared Caddy reaches the page by this name
+    container_name: projo-site
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/config, /data, /tmp]
+    command: ["caddy", "file-server", "--root", "/srv/site", "--listen", ":8080"]
+    volumes:
+      - {{ projo_dir }}/site:/srv/site:ro
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true

@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+{{ projo_domain }} {
+	encode zstd gzip
+	reverse_proxy projo-site:8080
+	log {
+		output file /data/projo-access.log {
+			roll_keep 10
+		}
+	}
+}

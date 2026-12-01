@@ -1,0 +1,8 @@
+- name: Restart projo
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}"
+    state: restarted
+
+- name: Reload edge
+  ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
+  changed_when: true

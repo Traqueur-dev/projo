@@ -1,0 +1,6 @@
+# The host provides Docker and the shared Caddy (projo_edge_* in the inventory); this repository installs neither
+- name: Projo, public front
+  hosts: vps
+  become: true
+  roles:
+    - { role: site, tags: site }

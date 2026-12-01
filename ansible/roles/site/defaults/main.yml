@@ -1,0 +1,4 @@
+projo_dir: /srv/projo
+
+# The landing page, at the root of the repository
+projo_site_src: "{{ playbook_dir }}/../../site/"
