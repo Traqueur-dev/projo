@@ -119,7 +119,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   var web = "https://jellyfin.ladwein.dev";
   var play = "https://play.google.com/store/apps/details?id=org.jellyfin.mobile";
   var appStore = "https://apps.apple.com/fr/app/jellyfin-mobile/id1480192618";
-  var desktop = "https://github.com/jellyfin/jellyfin-desktop/releases/latest";
+  // 2.x loads the server's own interface, theme included; GitHub still marks it as a pre-release, so "latest" points to 1.x
+  var desktop = "https://github.com/jellyfin/jellyfin-desktop/releases/tag/v2.0.0";
   var ua = navigator.userAgent;
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
