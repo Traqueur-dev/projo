@@ -283,6 +283,8 @@ body:not(.dashboardDocument) .emby-select-withcolor {
   border-radius: 14px !important;
   box-shadow: var(--projo-inset);
 }
+body:not(.dashboardDocument) .emby-input,
+body:not(.dashboardDocument) .emby-textarea { padding: 0.5em 1em !important; }
 body:not(.dashboardDocument) .emby-input:focus,
 body:not(.dashboardDocument) .emby-textarea:focus,
 body:not(.dashboardDocument) .emby-select-withcolor:focus { box-shadow: var(--projo-inset), 0 0 0 2px var(--projo-accent); }
@@ -308,7 +310,7 @@ body:not(.dashboardDocument) #loginPage .readOnlyContent {
   box-sizing: border-box;
   max-width: 30em;
   margin: 1.8em auto 0 !important;
-  padding: 0 0.4em;
+  padding: 0;
 }
 body:not(.dashboardDocument) #loginPage .readOnlyContent .raised { margin: 0 0 1em; }
 body:not(.dashboardDocument) #loginPage .loginDisclaimer {
