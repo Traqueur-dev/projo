@@ -27,7 +27,7 @@
     src: "{{ item }}.j2"
     dest: "{{ projo_dir }}/admin/config/{{ item }}"
     mode: "0644"
-  loop: [settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml]
+  loop: [settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml, custom.css]
   notify: [Restart admin, Refresh admin page]
 
 - name: Write compose.yml
