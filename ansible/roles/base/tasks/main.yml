@@ -10,6 +10,14 @@
     update_cache: true
     cache_valid_time: 3600
 
+# Firmware is only loaded at boot
+- name: Install the host's own packages
+  ansible.builtin.apt:
+    name: "{{ base_extra_packages }}"
+    state: present
+  when: base_extra_packages | length > 0
+  notify: Reboot for new firmware
+
 - name: Create the admin account
   ansible.builtin.user:
     name: "{{ base_admin_user }}"

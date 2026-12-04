@@ -6,3 +6,6 @@ base_open_ports:
   - { port: "80", proto: tcp }
   - { port: "443", proto: tcp }
   - { port: "443", proto: udp }
+
+# Packages this host needs beyond the base, such as firmware for its hardware; a change in them reboots the host
+base_extra_packages: []

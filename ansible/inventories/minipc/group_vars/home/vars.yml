@@ -8,6 +8,9 @@ base_admin_keys:
 # Nothing is open to the home network but SSH: everything else arrives through NetBird
 base_open_ports: []
 
+# The Intel graphics firmware (GuC/HuC): without it the kernel declares the chip wedged, and Jellyfin cannot transcode on it
+base_extra_packages: [firmware-intel-graphics]
+
 # Jellyfin and Seerr, reached by the front through NetBird under the same private names as before
 projo_domain: projo.ladwein.dev
 projo_jellyfin_host: jellyfin.projo.internal

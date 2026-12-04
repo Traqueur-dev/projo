@@ -2,3 +2,7 @@
   ansible.builtin.service:
     name: ssh
     state: reloaded
+
+- name: Reboot for new firmware
+  ansible.builtin.reboot:
+    reboot_timeout: 600
