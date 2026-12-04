@@ -459,3 +459,22 @@ body:not(.dashboardDocument) .MuiButtonGroup-grouped .MuiTouchRipple-root { disp
 /* Progress on library cards: the bar's blue is written in the code, so it is replaced here */
 body:not(.dashboardDocument) .itemLinearProgress { background-color: var(--projo-track) !important; border-radius: 99px; }
 body:not(.dashboardDocument) .itemLinearProgress .MuiLinearProgress-bar { background-color: var(--projo-accent) !important; }
+
+/* Player: the top bar is a veil over the picture, not the page's surface (its legacy .skinHeader class would paint it) */
+body:not(.dashboardDocument) .skinHeader-withBackground.osdHeader {
+  background: linear-gradient(180deg, rgba(28, 20, 38, 0.75) 0%, rgba(28, 20, 38, 0) 100%) !important;
+  box-shadow: none !important;
+  color: #F3ECFF !important;
+}
+body:not(.dashboardDocument) .osdHeader .MuiTypography-root,
+body:not(.dashboardDocument) .osdHeader .MuiIconButton-root { color: #F3ECFF !important; }
+
+/* Sliders (seek bar, volume, settings): the theme's accent, and the light lilac over the video */
+body:not(.dashboardDocument) .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear),
+body:not(.dashboardDocument) .sliderMarker.watched { background-color: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .mdl-slider::-webkit-slider-thumb { background: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .mdl-slider::-moz-range-thumb { background: var(--projo-accent) !important; }
+body:not(.dashboardDocument) .videoOsdBottom .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear),
+body:not(.dashboardDocument) .videoOsdBottom .sliderMarker.watched { background-color: #C9A3FF !important; }
+body:not(.dashboardDocument) .videoOsdBottom .mdl-slider::-webkit-slider-thumb { background: #C9A3FF !important; }
+body:not(.dashboardDocument) .videoOsdBottom .mdl-slider::-moz-range-thumb { background: #C9A3FF !important; }
