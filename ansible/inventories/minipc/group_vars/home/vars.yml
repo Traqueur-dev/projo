@@ -11,8 +11,8 @@ base_open_ports: []
 # The Intel graphics firmware (GuC/HuC): without it the kernel declares the chip wedged, and Jellyfin cannot transcode on it
 base_extra_packages: [firmware-intel-graphics]
 
-# Jellyfin and Seerr, reached by the front through NetBird under the same private names as before
+# Jellyfin and Seerr, reached by the front through NetBird and published by it under these names
 projo_domain: projo.ladwein.dev
-projo_jellyfin_host: jellyfin.projo.internal
+projo_jellyfin_url: https://jellyfin.ladwein.dev
 projo_jellyfin_version: "10.11.11"
 projo_seerr_version: "v3.5.2"

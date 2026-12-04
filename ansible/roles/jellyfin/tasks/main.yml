@@ -4,9 +4,9 @@
   ansible.builtin.assert:
     that:
       - projo_jellyfin_version is defined
-      - projo_jellyfin_host is defined
+      - projo_jellyfin_url is defined
       - projo_domain is defined
-    fail_msg: set projo_jellyfin_version, projo_jellyfin_host and projo_domain
+    fail_msg: set projo_jellyfin_version, projo_jellyfin_url and projo_domain
 
 - name: Create the Jellyfin directories
   ansible.builtin.file:

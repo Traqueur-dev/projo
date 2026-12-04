@@ -1,0 +1,35 @@
+# {{ ansible_managed }}
+# Jellyfin and Seerr for everyone, in HTTPS. Their accounts guard them; the video comes from the home server through
+# NetBird, so nothing is opened on the home box. DNS only on Cloudflare: its proxy refuses video.
+{{ projo_jellyfin_public_host }} {
+	route {
+		# The landing page's fonts for the theme, under Jellyfin's own address so the browser and the apps accept them
+		handle_path /projo-fonts/* {
+			rewrite * /fonts{path}
+			reverse_proxy projo-site:8080
+		}
+		reverse_proxy {{ projo_jellyfin_upstream }}
+	}
+	log {
+		output file /data/projo-jellyfin-access.log {
+			roll_keep 10
+		}
+	}
+}
+
+{{ projo_seerr_public_host }} {
+	encode zstd gzip
+	route {
+		handle_path /projo-fonts/* {
+			rewrite * /fonts{path}
+			reverse_proxy projo-site:8080
+		}
+		# The relay adds Projo's colours, then reaches Seerr (projo_seerr_upstream)
+		reverse_proxy projo-front-skin:8080
+	}
+	log {
+		output file /data/projo-seerr-access.log {
+			roll_keep 10
+		}
+	}
+}
