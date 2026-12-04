@@ -29,3 +29,7 @@ projo_radarr_version: "6.4.4"
 projo_bazarr_version: "1.6.2"
 # Its 8 series reads the config-templates its files were copied from
 projo_recyclarr_version: "8.8.1"
+
+# Downloads: qBittorrent behind Gluetun and AirVPN (WireGuard values and reserved port in vault.yml)
+projo_gluetun_version: "v3.41.3"
+projo_qbittorrent_version: "5.3.1"

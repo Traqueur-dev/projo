@@ -1,0 +1,45 @@
+# {{ ansible_managed }}
+name: projo-download
+
+services:
+  gluetun:
+    image: "qmcgaw/gluetun:{{ projo_gluetun_version }}"
+    container_name: projo-gluetun
+    restart: unless-stopped
+    cap_add: [NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      TZ: Europe/Paris
+      VPN_SERVICE_PROVIDER: airvpn
+      VPN_TYPE: wireguard
+      WIREGUARD_PRIVATE_KEY: "{{ vault_airvpn_wireguard_private_key }}"
+      WIREGUARD_PRESHARED_KEY: "{{ vault_airvpn_wireguard_preshared_key }}"
+      # IPv4 only: the container has no IPv6
+      WIREGUARD_ADDRESSES: "{{ vault_airvpn_wireguard_addresses }}"
+      SERVER_COUNTRIES: "{{ projo_vpn_countries }}"
+      # The port reserved at AirVPN: peers reach qBittorrent through it
+      FIREWALL_VPN_INPUT_PORTS: "{{ vault_airvpn_forwarded_port }}"
+    # qBittorrent's web page. Docker publishes it past the host's firewall, so the home network sees it too:
+    # qBittorrent asks for its password there
+    ports:
+      - "8080:8080"
+
+  qbittorrent:
+    image: "lscr.io/linuxserver/qbittorrent:{{ projo_qbittorrent_version }}"
+    container_name: projo-qbittorrent
+    restart: unless-stopped
+    # No network of its own: it lives in Gluetun's, inside the tunnel
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      PUID: "{{ projo_media_uid }}"
+      PGID: "{{ projo_media_gid }}"
+      TZ: Europe/Paris
+      WEBUI_PORT: "8080"
+      TORRENTING_PORT: "{{ vault_airvpn_forwarded_port }}"
+    volumes:
+      - {{ projo_dir }}/download/qbittorrent:/config
+      - {{ projo_data_dir }}:/data

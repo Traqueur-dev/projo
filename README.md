@@ -67,6 +67,12 @@ téléchargement terminé devienne un lien physique et non une copie. Tant que l
 SSD du système ; le disque sera monté sur `/data` avec le même arbre. Prowlarr, Sonarr et Radarr écoutent sur le réseau
 de l'hôte, que le pare-feu réserve à NetBird, et la page d'admin les publie sous `http://admin.projo.internal/<appli>/`.
 
+qBittorrent n'a pas d'autre sortie que le tunnel WireGuard de Gluetun vers AirVPN. Son rôle (`download`) attend les
+valeurs d'AirVPN dans le coffre et ne s'exécute pas sans elles : `vault_airvpn_wireguard_private_key`,
+`vault_airvpn_wireguard_preshared_key` et `vault_airvpn_wireguard_addresses` (le générateur de configuration de
+l'espace client, en WireGuard, adresse IPv4 seule), et `vault_airvpn_forwarded_port` (le port réservé dans l'espace
+client).
+
 ## Ce que l'hôte doit fournir
 
 Le VPS fournit Docker et un Caddy commun, que ce dépôt n'installe pas : un réseau Docker partagé, un dossier où chaque

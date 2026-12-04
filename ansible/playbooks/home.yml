@@ -10,3 +10,5 @@
     - { role: seerr, tags: seerr }
     - { role: glances, tags: glances }
     - { role: arr, tags: arr }
+    # Waits for the AirVPN subscription: skipped until its values are in vault.yml
+    - { role: download, tags: download, when: vault_airvpn_wireguard_private_key is defined }

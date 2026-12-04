@@ -1,0 +1,36 @@
+# qBittorrent, whose only way out is Gluetun's WireGuard tunnel to AirVPN: if the tunnel drops, it has no network.
+# The values from AirVPN's config generator and the port reserved in its client area live in vault.yml.
+- name: Check the settings
+  ansible.builtin.assert:
+    that:
+      - projo_data_dir is defined
+      - projo_gluetun_version is defined
+      - projo_qbittorrent_version is defined
+      - vault_airvpn_wireguard_private_key is defined
+      - vault_airvpn_wireguard_preshared_key is defined
+      - vault_airvpn_wireguard_addresses is defined
+      - vault_airvpn_forwarded_port is defined
+    fail_msg: "versions go in vars.yml, AirVPN's values in vault.yml (see the README)"
+
+- name: Create the directories
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/download{{ item }}"
+    state: directory
+    owner: "{{ projo_media_uid if item else 'root' }}"
+    group: "{{ projo_media_gid if item else 'root' }}"
+    mode: "0755"
+  loop: ["", /qbittorrent]
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/download/compose.yml"
+    mode: "0600"    # it carries the WireGuard keys
+
+- name: Start Gluetun and qBittorrent
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/download"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"

@@ -28,6 +28,13 @@
         href: http://{{ projo_admin_host }}/{{ app.path }}/
         siteMonitor: http://{{ projo_home_address }}:{{ app.port }}/{{ app.path }}/ping
 {% endfor %}
+{% if projo_home_qbittorrent_port is defined %}
+    - Qbittorrent:
+        icon: qbittorrent.svg
+        href: http://{{ projo_home_address }}:{{ projo_home_qbittorrent_port }}/
+        description: Téléchargements, derrière le VPN
+        siteMonitor: http://{{ projo_home_address }}:{{ projo_home_qbittorrent_port }}/
+{% endif %}
 {% endif %}
 {% if projo_home_glances is defined %}
 - projo-home:

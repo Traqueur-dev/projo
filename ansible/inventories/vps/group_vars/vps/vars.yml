@@ -27,6 +27,8 @@ projo_home_apps:
   - { path: radarr, port: 7878 }
   - { path: bazarr, port: 6767 }
 projo_home_address: 100.119.25.241
+# qBittorrent keeps its own address (it does not run under a path): linked from the admin page
+projo_home_qbittorrent_port: 8080
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev
 projo_seerr_public_host: seerr.ladwein.dev
