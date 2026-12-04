@@ -114,4 +114,4 @@
 <path d="M741,386 L810,386" fill="none" stroke="#B98AF0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
 <path d="M220,286 L284,328" fill="none" stroke="#6B3FC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pub)"/>
 <path d="M220,656 L284,656" fill="none" stroke="#B98AF0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#priv)"/>
-<text x="620" y="880" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="middle" font-style="italic">Aujourd'hui, Jellyfin et Seerr tournent en essai sur le frontal ; ils passeront à la maison sans changer d'adresse.</text></svg>
+<text x="620" y="880" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6A5D80" text-anchor="middle" font-style="italic">Jellyfin et Seerr tournent à la maison ; le frontal les relaie sous les mêmes adresses, sans rien stocker.</text></svg>

@@ -6,7 +6,4 @@
     - { role: site, tags: site }
     - { role: uptime, tags: uptime }
     - { role: front, tags: front }
-    # Trials, until the home server takes them over: then they leave this play
-    - { role: jellyfin, tags: jellyfin }
-    - { role: seerr, tags: seerr }
     - { role: admin, tags: admin }
