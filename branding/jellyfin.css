@@ -445,7 +445,16 @@ body:not(.dashboardDocument) .MuiButtonGroup-grouped {
   border-radius: 999px !important;
   margin: 0 0.25em;
   box-shadow: var(--projo-raised-sm) !important;
+  transition: filter 0.2s ease !important;
 }
+/* MUI swaps in its own deep shadow and ripple under the pointer: a slight brightening instead, like the play button */
+body:not(.dashboardDocument) .MuiButtonGroup-grouped:hover,
+body:not(.dashboardDocument) .MuiButtonGroup-grouped:focus-visible {
+  background-color: var(--projo-accent) !important;
+  box-shadow: var(--projo-raised-sm) !important;
+  filter: brightness(1.08);
+}
+body:not(.dashboardDocument) .MuiButtonGroup-grouped .MuiTouchRipple-root { display: none; }
 
 /* Progress on library cards: the bar's blue is written in the code, so it is replaced here */
 body:not(.dashboardDocument) .itemLinearProgress { background-color: var(--projo-track) !important; border-radius: 99px; }
