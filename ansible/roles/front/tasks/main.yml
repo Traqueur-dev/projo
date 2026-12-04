@@ -10,6 +10,7 @@
       - projo_edge_network is defined
       - projo_edge_sites_dir is defined
       - projo_edge_container is defined
+      - projo_edge_logs_dir is defined
     fail_msg: set the projo_jellyfin_*, projo_seerr_* and projo_edge_* values of the host
 
 - name: Create the front's directories
@@ -70,3 +71,26 @@
     state: absent
   loop: [projo-jellyfin.caddy, projo-seerr.caddy]
   notify: Reload edge for front
+
+# fail2ban comes with the host (ladwein-vps); Projo only drops its filters and its jail
+- name: Check that the host runs fail2ban
+  ansible.builtin.stat:
+    path: /etc/fail2ban/jail.d
+  register: projo_fail2ban
+
+- name: Give fail2ban the filters for failed logins
+  ansible.builtin.copy:
+    src: "{{ item }}.conf"
+    dest: /etc/fail2ban/filter.d/{{ item }}.conf
+    mode: "0644"
+  loop: [projo-jellyfin, projo-seerr]
+  when: projo_fail2ban.stat.exists
+  notify: Reload fail2ban for front
+
+- name: Give fail2ban Projo's jail
+  ansible.builtin.template:
+    src: projo.jail.j2
+    dest: /etc/fail2ban/jail.d/projo.conf
+    mode: "0644"
+  when: projo_fail2ban.stat.exists
+  notify: Reload fail2ban for front

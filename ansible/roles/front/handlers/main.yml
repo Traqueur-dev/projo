@@ -7,3 +7,7 @@
 - name: Reload edge for front
   ansible.builtin.command: docker exec {{ projo_edge_container }} caddy reload --config /etc/caddy/Caddyfile
   changed_when: true
+
+- name: Reload fail2ban for front
+  ansible.builtin.command: fail2ban-client reload
+  changed_when: true

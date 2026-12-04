@@ -1,0 +1,17 @@
+# {{ ansible_managed }}
+# Bans whoever keeps failing to log in to Jellyfin or Seerr. Caddy runs in Docker: the ban goes in DOCKER-USER
+[projo-jellyfin]
+enabled = true
+backend = auto
+filter = projo-jellyfin
+logpath = {{ projo_edge_logs_dir }}/projo-jellyfin-access.log
+banaction = iptables-allports
+chain = DOCKER-USER
+
+[projo-seerr]
+enabled = true
+backend = auto
+filter = projo-seerr
+logpath = {{ projo_edge_logs_dir }}/projo-seerr-access.log
+banaction = iptables-allports
+chain = DOCKER-USER
