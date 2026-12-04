@@ -8,7 +8,7 @@ proches. Ce dépôt contient tout ce qui fait Projo : son déploiement, sa page 
 | `site/` | la page d'accueil, en HTML statique, servie sur `projo.ladwein.dev` |
 | `branding/` | le logo, et les thèmes de Jellyfin et de Seerr |
 | `docs/` | le schéma de l'architecture |
-| `ansible/` | le déploiement : l'inventaire `vps` (la façade publique) ; plus tard l'inventaire du serveur de l'appart |
+| `ansible/` | le déploiement : l'inventaire `vps` (le frontal public) et l'inventaire `minipc` (le serveur maison) |
 
 ## L'architecture
 
@@ -46,6 +46,17 @@ ansible-galaxy collection install -r requirements.yml
 ansible-playbook -i inventories/vps playbooks/vps.yml --check --diff   # voir
 ansible-playbook -i inventories/vps playbooks/vps.yml                  # appliquer
 ```
+
+Le serveur maison se prépare de la même façon, avec ses propres rôles de base (compte `deploy`, SSH par clé, pare-feu,
+Docker, NetBird) : il ne dépend pas du socle du VPS. Il est joint par son adresse NetBird, où qu'il soit branché. Le
+premier passage se fait avec le compte créé à l'installation de Debian, après lui avoir confié la clé SSH :
+
+```bash
+ssh-copy-id ops@<adresse NetBird>
+ansible-playbook -i inventories/minipc playbooks/home.yml -e ansible_user=ops --ask-become-pass
+```
+
+Ensuite, Ansible passe par `deploy`, sans mot de passe.
 
 ## Ce que l'hôte doit fournir
 

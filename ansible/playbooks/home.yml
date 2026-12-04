@@ -1,0 +1,7 @@
+- name: Projo, home server
+  hosts: home
+  become: true
+  roles:
+    - { role: base, tags: base }
+    - { role: docker, tags: docker }
+    - { role: netbird, tags: netbird }

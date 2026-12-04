@@ -1,0 +1,9 @@
+# Everything that belongs to this host. The roles carry nothing of it.
+
+# Who may log in over SSH: the deploy account and its public keys
+base_admin_user: deploy
+base_admin_keys:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII1Pk2RHWl087xEOEdFULOEPfhvzBKU386x/iMRhfq82 ladwein-vps
+
+# Nothing is open to the home network but SSH: everything else arrives through NetBird
+base_open_ports: []
