@@ -392,8 +392,9 @@ html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) .MuiA
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Ccircle cx='13' cy='13' r='7' fill='%23F3E1FF'/%3E%3Ccircle cx='22' cy='9' r='8' fill='%23F3E1FF'/%3E%3Ccircle cx='31' cy='13' r='7' fill='%23F3E1FF'/%3E%3Cpath d='M6 16h32l-4 30H10z' fill='%23C9A3FF'/%3E%3Cpath d='M16 16l1 30M28 16l-1 30' stroke='%232B2038' stroke-width='3'/%3E%3C/svg%3E");
 }
 
-/* Libraries (Favoris, Films…): raised pills like the old tabs, the current one filled */
-body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge) {
+/* Libraries (Favoris, Films…): raised pills like the old tabs, the current one filled.
+   The library toolbar (Tout lire, Aléatoire) sits in the same bar, so its button group is left out */
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge):not(.MuiButtonGroup-grouped) {
   border-radius: 999px;
   padding: 0.35em 1.1em;
   margin: 0.4em 0.4em;
@@ -403,11 +404,11 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-size
   box-shadow: var(--projo-raised-sm) !important;
   transition: box-shadow 0.2s ease;
 }
-body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge):hover {
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge):not(.MuiButtonGroup-grouped):hover {
   color: var(--projo-accent) !important;
   box-shadow: var(--projo-inset) !important;
 }
-body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-colorPrimary:not(.MuiButton-sizeLarge) {
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-colorPrimary:not(.MuiButton-sizeLarge):not(.MuiButtonGroup-grouped) {
   color: var(--projo-on-accent) !important;
   background: var(--projo-accent) !important;
 }
