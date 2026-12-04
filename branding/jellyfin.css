@@ -1,4 +1,4 @@
-/* Projo for Jellyfin 10.11: mauve neumorphism, light or dark.
+/* Projo for Jellyfin 12: mauve neumorphism, light or dark.
    One surface colour, raised by a dark and a light shadow, hollowed when pressed or selected.
    branding/jellyfin-web-config.json leaves two themes in each user's display settings: "Projo clair" (Jellyfin's
    light theme underneath, the default) and "Projo sombre" (its dark theme). Which one is on is read from the theme
@@ -338,3 +338,99 @@ body:not(.dashboardDocument) ::-webkit-scrollbar-track,
 body:not(.dashboardDocument) ::-webkit-scrollbar-track-piece { background: var(--projo-bg); }
 body:not(.dashboardDocument) ::-webkit-scrollbar-thumb:vertical { background: var(--projo-dark); border-radius: 99px; }
 body:not(.dashboardDocument) .progressring-spiner { border-color: var(--projo-accent); }
+
+/* ---------- Jellyfin 12's Modern layout ----------
+   The top bar, the side menu, the home page and the libraries are MUI components there; the login, item pages,
+   player and settings stay on the legacy pages above. MUI reads its colours from --jf-* variables: setting them on
+   the body hands it the Projo palette, menus included, while the dashboard keeps Jellyfin's own. */
+body:not(.dashboardDocument) {
+  --jf-palette-primary-main: var(--projo-accent);
+  --jf-palette-primary-dark: var(--projo-accent);
+  --jf-palette-primary-light: var(--projo-accent);
+  --jf-palette-primary-mainChannel: 107 63 196;
+  --jf-palette-primary-contrastText: var(--projo-on-accent);
+  --jf-palette-secondary-main: var(--projo-accent);
+  --jf-palette-secondary-mainChannel: 107 63 196;
+  --jf-palette-background-default: var(--projo-bg);
+  --jf-palette-background-paper: var(--projo-bg);
+  --jf-palette-AppBar-defaultBg: var(--projo-bg);
+  --jf-palette-text-primary: var(--projo-text);
+  --jf-palette-text-secondary: var(--projo-muted);
+  --jf-palette-action-hover: rgba(43, 31, 61, 0.06);
+  --jf-palette-divider: var(--projo-dark);
+}
+html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) {
+  --jf-palette-primary-mainChannel: 201 163 255;
+  --jf-palette-secondary-mainChannel: 201 163 255;
+  --jf-palette-action-hover: rgba(243, 236, 255, 0.08);
+}
+body:not(.dashboardDocument) .MuiPaper-root { background-image: none; }
+body:not(.dashboardDocument) .MuiButton-root,
+body:not(.dashboardDocument) .MuiMenuItem-root,
+body:not(.dashboardDocument) .MuiListItemText-primary,
+body:not(.dashboardDocument) .MuiTypography-root,
+body:not(.dashboardDocument) .MuiTab-root { font-family: "Nunito", system-ui, sans-serif; }
+
+/* Top bar: the page's own surface, no seam */
+body:not(.dashboardDocument) .MuiAppBar-root { background: var(--projo-bg) !important; box-shadow: none !important; }
+
+/* The server button becomes the Projo mark: popcorn and the name in the display face */
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-sizeLarge {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  color: var(--projo-text) !important;
+  background: transparent !important;
+}
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-sizeLarge img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Ccircle cx='13' cy='13' r='7' fill='%23C9A3FF'/%3E%3Ccircle cx='22' cy='9' r='8' fill='%23C9A3FF'/%3E%3Ccircle cx='31' cy='13' r='7' fill='%23C9A3FF'/%3E%3Cpath d='M6 16h32l-4 30H10z' fill='%236B3FC4'/%3E%3Cpath d='M16 16l1 30M28 16l-1 30' stroke='%23ECE6F5' stroke-width='3'/%3E%3C/svg%3E");
+}
+html:has(link[href*="themes/dark/theme.css"]) body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-sizeLarge img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Ccircle cx='13' cy='13' r='7' fill='%23F3E1FF'/%3E%3Ccircle cx='22' cy='9' r='8' fill='%23F3E1FF'/%3E%3Ccircle cx='31' cy='13' r='7' fill='%23F3E1FF'/%3E%3Cpath d='M6 16h32l-4 30H10z' fill='%23C9A3FF'/%3E%3Cpath d='M16 16l1 30M28 16l-1 30' stroke='%232B2038' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+/* Libraries (Favoris, Films…): raised pills like the old tabs, the current one filled */
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge) {
+  border-radius: 999px;
+  padding: 0.35em 1.1em;
+  margin: 0.4em 0.4em;
+  font-weight: 700;
+  color: var(--projo-text) !important;
+  background: var(--projo-bg) !important;
+  box-shadow: var(--projo-raised-sm) !important;
+  transition: box-shadow 0.2s ease;
+}
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:not(.MuiButton-sizeLarge):hover {
+  color: var(--projo-accent) !important;
+  box-shadow: var(--projo-inset) !important;
+}
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-colorPrimary:not(.MuiButton-sizeLarge) {
+  color: var(--projo-on-accent) !important;
+  background: var(--projo-accent) !important;
+}
+
+/* Right-hand buttons and the avatar: raised circles, hollowed under the pointer */
+body:not(.dashboardDocument) .MuiAppBar-root .MuiIconButton-root {
+  margin: 0 0.4em;
+  color: var(--projo-text) !important;
+  background: var(--projo-bg) !important;
+  box-shadow: var(--projo-raised-sm) !important;
+  transition: box-shadow 0.2s ease;
+}
+body:not(.dashboardDocument) .MuiAppBar-root .MuiIconButton-root:hover { box-shadow: var(--projo-inset) !important; }
+body:not(.dashboardDocument) .MuiAppBar-root .MuiAvatar-root {
+  color: var(--projo-on-accent) !important;
+  background-color: var(--projo-accent) !important;
+}
+
+/* Menus (user, cast, overflow) and the side drawer: a raised card of the same surface */
+body:not(.dashboardDocument) .MuiPopover-paper,
+body:not(.dashboardDocument) .MuiMenu-paper {
+  border-radius: 18px !important;
+  background: var(--projo-bg) !important;
+  box-shadow: var(--projo-raised) !important;
+}
+body:not(.dashboardDocument) .MuiMenuItem-root { border-radius: 12px; margin: 0.15em 0.5em; }
+body:not(.dashboardDocument) .MuiMenuItem-root:hover { background: transparent !important; box-shadow: var(--projo-inset); }
+body:not(.dashboardDocument) .MuiMenuItem-root .MuiListItemIcon-root { color: var(--projo-accent); }
+body:not(.dashboardDocument) .MuiDrawer-paper { background: var(--projo-bg) !important; border: 0 !important; }
