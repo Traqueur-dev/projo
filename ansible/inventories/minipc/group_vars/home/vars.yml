@@ -14,6 +14,6 @@ base_extra_packages: [firmware-intel-graphics]
 # Jellyfin and Seerr, reached by the front through NetBird and published by it under these names
 projo_domain: projo.ladwein.dev
 projo_jellyfin_url: https://jellyfin.ladwein.dev
-projo_jellyfin_version: "10.11.11"
+projo_jellyfin_version: "12.4"
 projo_seerr_version: "v3.5.2"
 projo_glances_version: "4.5.6"
