@@ -18,6 +18,16 @@ Projo tient sur deux machines : un frontal, seul visible d'Internet, et un serve
 n'expose. Le schéma ne nomme ni hôte ni domaine : ils vivent dans `ansible/inventories/<hôte>/`, si bien que Projo se
 réinstalle ailleurs en changeant seulement les inventaires.
 
+## La médiathèque
+
+![D'une demande dans Seerr au film dans Jellyfin, en passant par Sonarr, Radarr, Prowlarr et qBittorrent](docs/stack.svg)
+
+Un proche demande un titre dans Seerr, qui le confie à Radarr pour un film, à Sonarr pour une série ou un animé. Ils le
+cherchent par Prowlarr, qui connaît les indexeurs, puis envoient le torrent à qBittorrent, dont la seule sortie est le
+tunnel de Gluetun vers AirVPN. Le téléchargement terminé dans `torrents/`, Sonarr ou Radarr le rangent dans `media/`
+par un lien physique, Bazarr y ajoute les sous-titres, et Jellyfin le diffuse. Recyclarr, chaque nuit, aligne les
+profils de qualité de Sonarr et Radarr sur les TRaSH Guides.
+
 ## Garde-fous pour la vidéo
 
 Décidés le 1er décembre 2026, à appliquer à l'arrivée du serveur maison :
