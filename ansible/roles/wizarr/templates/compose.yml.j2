@@ -17,6 +17,8 @@ services:
       TRUST_PROXY_HEADERS: "true"
     volumes:
       - {{ projo_dir }}/wizarr/data:/data
+      # In place of the bundled Jellyfin steps
+      - {{ projo_dir }}/wizarr/steps/jellyfin:/app/wizard_steps/jellyfin:ro
     networks: [edge]
 
 networks:

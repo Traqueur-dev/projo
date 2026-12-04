@@ -1,1 +1,2 @@
 projo_dir: /srv/projo
+projo_wizarr_steps: "{{ playbook_dir }}/../../branding/wizarr-steps/jellyfin/"

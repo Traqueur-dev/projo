@@ -25,6 +25,15 @@
     group: "1000"
     mode: "0755"
 
+# Projo's own steps for the guests, in French. Wizarr imports them on a fresh install, or when its settings reset
+# the Jellyfin steps to their defaults: edits made in its UI live in its database and are not kept here
+- name: Give Wizarr Projo's wizard steps
+  ansible.builtin.copy:
+    src: "{{ projo_wizarr_steps }}"
+    dest: "{{ projo_dir }}/wizarr/steps/jellyfin/"
+    mode: "0644"
+    directory_mode: "0755"
+
 - name: Write compose.yml
   ansible.builtin.template:
     src: compose.yml.j2
