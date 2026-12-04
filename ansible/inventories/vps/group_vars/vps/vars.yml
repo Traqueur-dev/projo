@@ -19,6 +19,7 @@ projo_jellyfin_upstream: 100.119.25.241:8096
 projo_seerr_upstream: 100.119.25.241:5055
 # The home server's figures for the admin page (Glances, through NetBird)
 projo_home_glances: 100.119.25.241:61208
+projo_home_interface: enp1s0
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev
 projo_seerr_public_host: seerr.ladwein.dev
