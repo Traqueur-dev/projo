@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+name: projo-glances
+
+services:
+  glances:
+    image: "nicolargo/glances:{{ projo_glances_version }}"
+    container_name: projo-glances
+    restart: unless-stopped
+    # The host's network and processes, so the figures are the machine's and not the container's.
+    # On the host network, the firewall applies: port 61208 only answers the NetBird network
+    network_mode: host
+    pid: host
+    environment:
+      TZ: Europe/Paris
+      # The API only, without the web page
+      GLANCES_OPT: "-w --disable-webui"
+    volumes:
+      - /etc/os-release:/etc/os-release:ro
+      # The host's disk, seen as /rootfs
+      - /:/rootfs:ro

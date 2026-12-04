@@ -1,5 +1,4 @@
 # {{ ansible_managed }}
-# Sonarr, Radarr, qBittorrent and the rest join when the home server is up
 - Projo:
     - Page d'accueil:
         icon: mdi-popcorn-#C9A3FF
@@ -21,3 +20,14 @@
         href: https://{{ projo_seerr_public_host }}
         description: Les demandes, sur le serveur maison
         siteMonitor: http://{{ projo_seerr_upstream }}/api/v1/status
+{% if projo_home_glances is defined %}
+- projo-home:
+    - Réseau:
+        icon: mdi-ethernet-#C9A3FF
+        description: Le trafic du serveur maison, les films en cours compris
+        widget:
+          type: glances
+          url: http://{{ projo_home_glances }}
+          version: 4
+          metric: network:enp1s0
+{% endif %}

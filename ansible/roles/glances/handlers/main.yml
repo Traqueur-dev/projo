@@ -1,0 +1,4 @@
+- name: Restart Glances
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/glances"
+    state: restarted

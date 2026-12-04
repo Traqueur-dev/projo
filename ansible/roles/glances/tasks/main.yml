@@ -1,0 +1,25 @@
+# Glances: the home server's CPU, memory, temperature, disk and network, read by the admin page through NetBird
+- name: Check the Glances settings
+  ansible.builtin.assert:
+    that:
+      - projo_glances_version is defined
+    fail_msg: "projo_glances_version is missing from the inventory"
+
+- name: Create the Glances directory
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/glances"
+    state: directory
+    mode: "0755"
+
+- name: Write the Glances compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/glances/compose.yml"
+    mode: "0644"
+  notify: Restart Glances
+
+- name: Start Glances
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/glances"
+    state: present
+  ignore_errors: "{{ ansible_check_mode }}"    # a dry run has not written the compose file

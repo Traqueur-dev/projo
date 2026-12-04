@@ -7,3 +7,4 @@
     - { role: netbird, tags: netbird }
     - { role: jellyfin, tags: jellyfin }
     - { role: seerr, tags: seerr }
+    - { role: glances, tags: glances }

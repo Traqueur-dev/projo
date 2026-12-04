@@ -4,6 +4,17 @@
     cpu: true
     memory: true
     disk: /
+{% if projo_home_glances is defined %}
+- glances:
+    url: http://{{ projo_home_glances }}
+    version: 4
+    label: projo-home
+    cpu: true
+    mem: true
+    cputemp: true
+    disk: /rootfs
+    uptime: true
+{% endif %}
 - datetime:
     text_size: md
     format:
