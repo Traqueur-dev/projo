@@ -58,6 +58,15 @@ ansible-playbook -i inventories/minipc playbooks/home.yml -e ansible_user=ops --
 
 Ensuite, Ansible passe par `deploy`, sans mot de passe.
 
+Les secrets du serveur maison (les clés d'API de Prowlarr, Sonarr et Radarr) vont dans
+`inventories/minipc/group_vars/home/vault.yml`, chiffré par ansible-vault ; le mot de passe du coffre reste hors du
+dépôt, dans un gestionnaire de mots de passe. Le playbook du serveur maison se lance donc avec `--ask-vault-pass`.
+
+La bibliothèque et les téléchargements partagent un seul arbre, `/data` (`torrents/` et `media/`), pour qu'un
+téléchargement terminé devienne un lien physique et non une copie. Tant que le disque n'est pas là, `/data` est sur le
+SSD du système ; le disque sera monté sur `/data` avec le même arbre. Prowlarr, Sonarr et Radarr écoutent sur le réseau
+de l'hôte, que le pare-feu réserve à NetBird, et la page d'admin les publie sous `http://admin.projo.internal/<appli>/`.
+
 ## Ce que l'hôte doit fournir
 
 Le VPS fournit Docker et un Caddy commun, que ce dépôt n'installe pas : un réseau Docker partagé, un dossier où chaque

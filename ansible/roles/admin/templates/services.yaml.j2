@@ -20,6 +20,15 @@
         href: https://{{ projo_seerr_public_host }}
         description: Les demandes, sur le serveur maison
         siteMonitor: http://{{ projo_seerr_upstream }}/api/v1/status
+{% if projo_home_apps is defined %}
+- Médiathèque:
+{% for app in projo_home_apps %}
+    - {{ app.path | capitalize }}:
+        icon: {{ app.path }}.svg
+        href: http://{{ projo_admin_host }}/{{ app.path }}/
+        siteMonitor: http://{{ projo_home_address }}:{{ app.port }}/{{ app.path }}/ping
+{% endfor %}
+{% endif %}
 {% if projo_home_glances is defined %}
 - projo-home:
     - Réseau:

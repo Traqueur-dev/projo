@@ -1,0 +1,48 @@
+# Prowlarr, Sonarr and Radarr on the home server. They listen on the host's network, so the firewall decides who
+# reaches them: the NetBird network only. The admin page's Caddy publishes them under admin.projo.internal/<app>.
+- name: Check the settings
+  ansible.builtin.assert:
+    that:
+      - projo_data_dir is defined
+      - projo_prowlarr_version is defined
+      - projo_sonarr_version is defined
+      - projo_radarr_version is defined
+      - vault_prowlarr_api_key is defined
+      - vault_sonarr_api_key is defined
+      - vault_radarr_api_key is defined
+    fail_msg: "versions go in vars.yml, API keys in vault.yml (see the README)"
+
+- name: Create the directories
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/arr{{ item }}"
+    state: directory
+    owner: "{{ projo_media_uid if item else 'root' }}"
+    group: "{{ projo_media_gid if item else 'root' }}"
+    mode: "0755"
+  loop: ["", /prowlarr, /sonarr, /radarr]
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/arr/compose.yml"
+    mode: "0600"    # it carries the API keys
+  # compose up below recreates the containers when this changes
+
+# Seerr, in its own container, reaches Sonarr and Radarr at the host's address: let Docker's networks through
+- name: Let the containers reach Sonarr and Radarr
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: 172.16.0.0/12
+    to_port: "{{ item }}"
+    proto: tcp
+  loop: ["8989", "7878"]
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Start Prowlarr, Sonarr and Radarr
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/arr"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"

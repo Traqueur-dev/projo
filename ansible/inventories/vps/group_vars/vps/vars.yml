@@ -20,6 +20,12 @@ projo_seerr_upstream: 100.119.25.241:5055
 # The home server's figures for the admin page (Glances, through NetBird)
 projo_home_glances: 100.119.25.241:61208
 projo_home_interface: enp1s0
+# The home server's apps behind the admin page, each under its own path (its URL base)
+projo_home_apps:
+  - { path: prowlarr, port: 9696 }
+  - { path: sonarr, port: 8989 }
+  - { path: radarr, port: 7878 }
+projo_home_address: 100.119.25.241
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev
 projo_seerr_public_host: seerr.ladwein.dev

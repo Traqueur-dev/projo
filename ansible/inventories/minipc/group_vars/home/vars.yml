@@ -17,3 +17,12 @@ projo_jellyfin_url: https://jellyfin.ladwein.dev
 projo_jellyfin_version: "12.4"
 projo_seerr_version: "v3.5.2"
 projo_glances_version: "4.5.6"
+
+# The library and the downloads, one tree (on the SSD until the disk arrives). Jellyfin reads its media/ part
+projo_data_dir: /data
+projo_jellyfin_media_dir: /data/media
+
+# Prowlarr, Sonarr and Radarr (linuxserver images); their API keys are in vault.yml
+projo_prowlarr_version: "3.1.0"
+projo_sonarr_version: "4.0.20"
+projo_radarr_version: "6.4.4"

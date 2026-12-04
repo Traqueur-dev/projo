@@ -1,0 +1,3 @@
+# Who owns the library: the media containers run as this user and group
+projo_media_uid: 1000
+projo_media_gid: 1000

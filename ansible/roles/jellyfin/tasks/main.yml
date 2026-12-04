@@ -20,8 +20,19 @@
     - "{{ projo_dir }}/jellyfin/config"
     - "{{ projo_dir }}/jellyfin/config/config"
     - "{{ projo_dir }}/jellyfin/cache"
+
+# A trial host keeps its films next to Jellyfin; where the storage role lays out /data, the library lives there
+- name: Create the trial media directory
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
     - "{{ projo_jellyfin_media_dir }}"
     - "{{ projo_jellyfin_media_dir }}/films"
+  when: projo_data_dir is not defined
 
 # The graphics chip does the transcoding when the host has one: the container needs its device and the render group
 - name: Look for a graphics device

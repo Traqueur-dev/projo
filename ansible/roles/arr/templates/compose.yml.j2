@@ -1,0 +1,55 @@
+# {{ ansible_managed }}
+name: projo-arr
+
+# Shared by the three: the user that owns /data, the time zone, and login left to the proxy in front
+# (the admin page only answers our NetBird devices). Each app's URL base and API key are set here, not in its UI.
+x-common: &common
+  restart: unless-stopped
+  network_mode: host
+  security_opt:
+    - no-new-privileges
+
+services:
+  prowlarr:
+    <<: *common
+    image: "lscr.io/linuxserver/prowlarr:{{ projo_prowlarr_version }}"
+    container_name: projo-prowlarr
+    environment:
+      PUID: "{{ projo_media_uid }}"
+      PGID: "{{ projo_media_gid }}"
+      TZ: Europe/Paris
+      PROWLARR__SERVER__URLBASE: /prowlarr
+      PROWLARR__AUTH__METHOD: External
+      PROWLARR__AUTH__APIKEY: "{{ vault_prowlarr_api_key }}"
+    volumes:
+      - {{ projo_dir }}/arr/prowlarr:/config
+
+  sonarr:
+    <<: *common
+    image: "lscr.io/linuxserver/sonarr:{{ projo_sonarr_version }}"
+    container_name: projo-sonarr
+    environment:
+      PUID: "{{ projo_media_uid }}"
+      PGID: "{{ projo_media_gid }}"
+      TZ: Europe/Paris
+      SONARR__SERVER__URLBASE: /sonarr
+      SONARR__AUTH__METHOD: External
+      SONARR__AUTH__APIKEY: "{{ vault_sonarr_api_key }}"
+    volumes:
+      - {{ projo_dir }}/arr/sonarr:/config
+      - {{ projo_data_dir }}:/data
+
+  radarr:
+    <<: *common
+    image: "lscr.io/linuxserver/radarr:{{ projo_radarr_version }}"
+    container_name: projo-radarr
+    environment:
+      PUID: "{{ projo_media_uid }}"
+      PGID: "{{ projo_media_gid }}"
+      TZ: Europe/Paris
+      RADARR__SERVER__URLBASE: /radarr
+      RADARR__AUTH__METHOD: External
+      RADARR__AUTH__APIKEY: "{{ vault_radarr_api_key }}"
+    volumes:
+      - {{ projo_dir }}/arr/radarr:/config
+      - {{ projo_data_dir }}:/data

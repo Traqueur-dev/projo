@@ -1,0 +1,24 @@
+# /data, one tree for downloads and the library, so that a finished download becomes a hard link and not a copy.
+# The same /data is mounted in every container that touches files (TRaSH Guides' layout).
+# Until the disk arrives it lives on the system SSD; the disk will be mounted on /data with the same tree.
+- name: Check the storage settings
+  ansible.builtin.assert:
+    that:
+      - projo_data_dir is defined
+    fail_msg: "projo_data_dir is missing from the inventory"
+
+- name: Lay out /data
+  ansible.builtin.file:
+    path: "{{ projo_data_dir }}/{{ item }}"
+    state: directory
+    owner: "{{ projo_media_uid }}"
+    group: "{{ projo_media_gid }}"
+    mode: "0775"
+  loop:
+    - ""
+    - torrents
+    - torrents/movies
+    - torrents/tv
+    - media
+    - media/movies
+    - media/tv

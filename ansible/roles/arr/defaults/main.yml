@@ -1,0 +1,3 @@
+projo_dir: /srv/projo
+projo_media_uid: 1000
+projo_media_gid: 1000

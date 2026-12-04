@@ -5,6 +5,8 @@
     - { role: base, tags: base }
     - { role: docker, tags: docker }
     - { role: netbird, tags: netbird }
+    - { role: storage, tags: storage }
     - { role: jellyfin, tags: jellyfin }
     - { role: seerr, tags: seerr }
     - { role: glances, tags: glances }
+    - { role: arr, tags: arr }
