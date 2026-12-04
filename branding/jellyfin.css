@@ -56,6 +56,11 @@ body:not(.dashboardDocument) .visualCardBox {
   color: var(--projo-text) !important;
 }
 body:not(.dashboardDocument) { min-height: 100vh; font-family: "Nunito", system-ui, sans-serif; }
+/* While a video plays, Jellyfin draws it under the page and marks the document transparent: the surface must step aside */
+html.transparentDocument body:not(.dashboardDocument),
+html.transparentDocument body:not(.dashboardDocument) .backgroundContainer {
+  background: transparent !important;
+}
 body:not(.dashboardDocument) .backgroundContainer.withBackdrop { background-color: var(--projo-veil) !important; }
 
 body:not(.dashboardDocument) .secondaryText,
