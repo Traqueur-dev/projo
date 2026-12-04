@@ -38,7 +38,14 @@
 # Wizarr's invitation links. Its admin pages sit behind its own login, which fail2ban watches too
 {{ projo_wizarr_public_host }} {
 	encode zstd gzip
-	reverse_proxy projo-wizarr:5690
+	route {
+		handle_path /projo-fonts/* {
+			rewrite * /fonts{path}
+			reverse_proxy projo-site:8080
+		}
+		# The relay adds Projo's look, then reaches Wizarr
+		reverse_proxy projo-front-skin:8081
+	}
 	log {
 		output file /data/projo-wizarr-access.log {
 			roll_keep 10

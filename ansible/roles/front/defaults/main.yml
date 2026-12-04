@@ -3,3 +3,5 @@ projo_seerr_skin_nginx_version: "1.30.8-alpine"
 # Projo's look for Seerr, kept with the other branding files
 projo_seerr_css: "{{ playbook_dir }}/../../branding/seerr.css"
 projo_seerr_logo: "{{ playbook_dir }}/../../branding/seerr-logo.svg"
+projo_wizarr_css: "{{ playbook_dir }}/../../branding/wizarr.css"
+projo_mark: "{{ playbook_dir }}/../../branding/projo-mark.svg"

@@ -1,5 +1,5 @@
 # {{ ansible_managed }}
-# Projo's colours for Seerr: between the shared Caddy and Seerr, rewrites Tailwind's grey, indigo, purple and blue shades in
+# Projo's colours for Seerr (port 8080) and Wizarr (port 8081). For Seerr: between the shared Caddy and Seerr, rewrites Tailwind's grey, indigo, purple and blue shades in
 # its pages and stylesheets, and adds branding/seerr.css (fonts, logo). Seerr itself is left untouched.
 map $http_upgrade $connection_upgrade {
     default upgrade;
@@ -110,3 +110,37 @@ server {
         sub_filter '#dbeafe' '#fde4f0';
     }
 }
+{% if projo_wizarr_public_host is defined %}
+
+# Wizarr: its pages get branding/wizarr.css and the popcorn icon; Wizarr itself is left untouched
+server {
+    listen 8081;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $wizarr http://projo-wizarr:5690;
+
+    location = /projo-skin/wizarr.css {
+        alias /projo-skin/wizarr.css;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /projo-skin/projo-mark.svg {
+        alias /projo-skin/projo-mark.svg;
+    }
+
+    location / {
+        proxy_pass $wizarr;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Accept-Encoding "";
+
+        sub_filter_once on;
+        sub_filter '</head>' '<link rel="stylesheet" href="/projo-skin/wizarr.css"><link rel="icon" type="image/svg+xml" href="/projo-skin/projo-mark.svg"></head>';
+    }
+}
+{% endif %}

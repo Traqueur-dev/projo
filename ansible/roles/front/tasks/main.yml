@@ -24,7 +24,7 @@
     - "{{ projo_dir }}/front"
     - "{{ projo_dir }}/front/skin"
 
-- name: Give the Seerr skin relay Projo's stylesheet and logo
+- name: Give the skin relay Projo's stylesheets and logos
   ansible.builtin.copy:
     src: "{{ item.src }}"
     dest: "{{ projo_dir }}/front/skin/{{ item.dest }}"
@@ -32,6 +32,8 @@
   loop:
     - { src: "{{ projo_seerr_css }}", dest: seerr.css }
     - { src: "{{ projo_seerr_logo }}", dest: logo_full.svg }
+    - { src: "{{ projo_wizarr_css }}", dest: wizarr.css }
+    - { src: "{{ projo_mark }}", dest: projo-mark.svg }
   # Mounted as files: a replaced file stays invisible to a running container
   notify: Restart front skin
 

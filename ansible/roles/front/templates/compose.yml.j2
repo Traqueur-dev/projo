@@ -2,7 +2,7 @@
 name: projo-front
 
 services:
-  # Projo's colours and fonts on Seerr's pages; the shared Caddy talks to this one, which reaches Seerr
+  # Projo's colours and fonts on Seerr's and Wizarr's pages; the shared Caddy talks to this one, which reaches them
   skin:
     image: "nginx:{{ projo_seerr_skin_nginx_version }}"
     container_name: projo-front-skin
@@ -13,6 +13,8 @@ services:
       - {{ projo_dir }}/front/skin.conf:/etc/nginx/conf.d/default.conf:ro
       - {{ projo_dir }}/front/skin/seerr.css:/projo-skin/seerr.css:ro
       - {{ projo_dir }}/front/skin/logo_full.svg:/projo-skin/logo_full.svg:ro
+      - {{ projo_dir }}/front/skin/wizarr.css:/projo-skin/wizarr.css:ro
+      - {{ projo_dir }}/front/skin/projo-mark.svg:/projo-skin/projo-mark.svg:ro
     networks: [edge]
 
 networks:
