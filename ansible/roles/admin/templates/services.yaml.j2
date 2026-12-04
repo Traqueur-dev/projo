@@ -1,4 +1,5 @@
 # {{ ansible_managed }}
+# Each widget appears once its key is in the inventory's vault.yml; without it, the card keeps its link and its status
 - Projo:
     - Page d'accueil:
         icon: mdi-popcorn-#C9A3FF
@@ -15,11 +16,29 @@
         href: https://{{ projo_jellyfin_public_host }}
         description: La vidéothèque, sur le serveur maison
         siteMonitor: http://{{ projo_jellyfin_upstream }}/health
+{% if vault_jellyfin_api_key is defined %}
+        widget:
+          type: jellyfin
+          url: http://{{ projo_jellyfin_upstream }}
+          key: "{{ vault_jellyfin_api_key }}"
+          # Jellyfin 12 dropped the /emby/ addresses the first version of the widget calls
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: true
+          enableUser: true
+          showEpisodeNumber: true
+{% endif %}
     - Seerr:
         icon: jellyseerr.svg
         href: https://{{ projo_seerr_public_host }}
         description: Les demandes, sur le serveur maison
         siteMonitor: http://{{ projo_seerr_upstream }}/api/v1/status
+{% if vault_seerr_api_key is defined %}
+        widget:
+          type: seerr
+          url: http://{{ projo_seerr_upstream }}
+          key: "{{ vault_seerr_api_key }}"
+{% endif %}
 {% if projo_home_apps is defined %}
 - Médiathèque:
 {% for app in projo_home_apps %}
@@ -27,6 +46,16 @@
         icon: {{ app.path }}.svg
         href: http://{{ projo_admin_host }}/{{ app.path }}/
         siteMonitor: http://{{ projo_home_address }}:{{ app.port }}/{{ app.path }}/ping
+{% set app_key = lookup('vars', 'vault_' ~ app.path ~ '_api_key', default='') %}
+{% if app_key %}
+        widget:
+          type: {{ app.path }}
+          url: http://{{ projo_home_address }}:{{ app.port }}/{{ app.path }}
+          key: "{{ app_key }}"
+{% if app.path in ['sonarr', 'radarr'] %}
+          enableQueue: true
+{% endif %}
+{% endif %}
 {% endfor %}
 {% if projo_home_qbittorrent_port is defined %}
     - Qbittorrent:
@@ -34,6 +63,14 @@
         href: http://{{ projo_home_address }}:{{ projo_home_qbittorrent_port }}/
         description: Téléchargements, derrière le VPN
         siteMonitor: http://{{ projo_home_address }}:{{ projo_home_qbittorrent_port }}/
+{% if vault_qbittorrent_password is defined %}
+        widget:
+          type: qbittorrent
+          url: http://{{ projo_home_address }}:{{ projo_home_qbittorrent_port }}
+          username: "{{ vault_qbittorrent_username }}"
+          password: "{{ vault_qbittorrent_password }}"
+          enableLeechProgress: true
+{% endif %}
 {% endif %}
 {% endif %}
 {% if projo_home_glances is defined %}

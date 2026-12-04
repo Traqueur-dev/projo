@@ -82,6 +82,12 @@ l'inventaire. Le rôle `site` refuse de continuer si le dossier des sites n'exis
 Sur le VPS, Projo dépose `projo.caddy` dans ce dossier et lance `projo-site`, un petit Caddy qui sert `site/` en lecture
 seule sur le réseau partagé.
 
+Les widgets de la page d'admin (lectures en cours, demandes, files de Sonarr et Radarr, téléchargements) lisent les
+applis avec leurs clés, rangées dans `inventories/vps/group_vars/vps/vault.yml` : `vault_jellyfin_api_key`,
+`vault_seerr_api_key`, `vault_prowlarr_api_key`, `vault_sonarr_api_key`, `vault_radarr_api_key`, `vault_bazarr_api_key`,
+`vault_qbittorrent_username` et `vault_qbittorrent_password`. Un widget n'apparaît que si sa clé y est ; le playbook du
+VPS se lance alors avec `--ask-vault-pass`.
+
 Deux sites privés passent aussi par le Caddy commun, en HTTP et réservés aux adresses NetBird (`projo_netbird_range`) :
 `http://admin.projo.internal`, la page d'admin (Homepage), et `http://uptime.projo.internal`, Uptime Kuma.
 

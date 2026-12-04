@@ -26,7 +26,10 @@
   ansible.builtin.template:
     src: "{{ item }}.j2"
     dest: "{{ projo_dir }}/admin/config/{{ item }}"
-    mode: "0644"
+    # services.yaml carries the widgets' API keys: readable by root only (the container runs as root)
+    mode: "{{ '0600' if item == 'services.yaml' else '0644' }}"
+  # --diff would print the keys
+  diff: false
   loop: [settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml, custom.css]
   notify: [Restart admin, Refresh admin page]
 
