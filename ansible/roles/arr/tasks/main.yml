@@ -1,4 +1,5 @@
-# Prowlarr, Sonarr and Radarr on the home server. They listen on the host's network, so the firewall decides who
+# Prowlarr, Sonarr, Radarr and Bazarr on the home server, and Recyclarr keeping Sonarr's and Radarr's quality
+# profiles in line with the TRaSH Guides. They listen on the host's network, so the firewall decides who
 # reaches them: the NetBird network only. The admin page's Caddy publishes them under admin.projo.internal/<app>.
 - name: Check the settings
   ansible.builtin.assert:
@@ -7,6 +8,8 @@
       - projo_prowlarr_version is defined
       - projo_sonarr_version is defined
       - projo_radarr_version is defined
+      - projo_bazarr_version is defined
+      - projo_recyclarr_version is defined
       - vault_prowlarr_api_key is defined
       - vault_sonarr_api_key is defined
       - vault_radarr_api_key is defined
@@ -19,7 +22,7 @@
     owner: "{{ projo_media_uid if item else 'root' }}"
     group: "{{ projo_media_gid if item else 'root' }}"
     mode: "0755"
-  loop: ["", /prowlarr, /sonarr, /radarr]
+  loop: ["", /prowlarr, /sonarr, /radarr, /bazarr, /recyclarr]
 
 - name: Write compose.yml
   ansible.builtin.template:
@@ -27,6 +30,16 @@
     dest: "{{ projo_dir }}/arr/compose.yml"
     mode: "0600"    # it carries the API keys
   # compose up below recreates the containers when this changes
+
+# Recyclarr reads its configuration from these files: French MULTi.VF (French and original audio), 1080p
+- name: Write Recyclarr's configuration
+  ansible.builtin.template:
+    src: recyclarr-{{ item }}.yml.j2
+    dest: "{{ projo_dir }}/arr/recyclarr/{{ item }}.yml"
+    owner: "{{ projo_media_uid }}"
+    group: "{{ projo_media_gid }}"
+    mode: "0600"
+  loop: [radarr, sonarr]
 
 # Seerr, in its own container, reaches Sonarr and Radarr at the host's address: let Docker's networks through
 - name: Let the containers reach Sonarr and Radarr
@@ -39,7 +52,7 @@
   loop: ["8989", "7878"]
   ignore_errors: "{{ ansible_check_mode }}"
 
-- name: Start Prowlarr, Sonarr and Radarr
+- name: Start the media apps
   community.docker.docker_compose_v2:
     project_src: "{{ projo_dir }}/arr"
     state: present

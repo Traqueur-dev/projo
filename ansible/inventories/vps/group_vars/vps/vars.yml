@@ -25,6 +25,7 @@ projo_home_apps:
   - { path: prowlarr, port: 9696 }
   - { path: sonarr, port: 8989 }
   - { path: radarr, port: 7878 }
+  - { path: bazarr, port: 6767 }
 projo_home_address: 100.119.25.241
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev

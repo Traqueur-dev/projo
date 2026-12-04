@@ -53,3 +53,28 @@ services:
     volumes:
       - {{ projo_dir }}/arr/radarr:/config
       - {{ projo_data_dir }}:/data
+
+  # Subtitles. Its URL base (/bazarr) is set once in its own settings: Bazarr does not read it from the environment
+  bazarr:
+    <<: *common
+    image: "lscr.io/linuxserver/bazarr:{{ projo_bazarr_version }}"
+    container_name: projo-bazarr
+    environment:
+      PUID: "{{ projo_media_uid }}"
+      PGID: "{{ projo_media_gid }}"
+      TZ: Europe/Paris
+    volumes:
+      - {{ projo_dir }}/arr/bazarr:/config
+      - {{ projo_data_dir }}:/data
+
+  # Syncs the quality profiles every night, then sleeps; runs as the media user
+  recyclarr:
+    <<: *common
+    image: "ghcr.io/recyclarr/recyclarr:{{ projo_recyclarr_version }}"
+    container_name: projo-recyclarr
+    user: "{{ projo_media_uid }}:{{ projo_media_gid }}"
+    environment:
+      TZ: Europe/Paris
+      CRON_SCHEDULE: "@daily"
+    volumes:
+      - {{ projo_dir }}/arr/recyclarr:/config/configs:ro

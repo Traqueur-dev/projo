@@ -22,7 +22,10 @@ projo_glances_version: "4.5.6"
 projo_data_dir: /data
 projo_jellyfin_media_dir: /data/media
 
-# Prowlarr, Sonarr and Radarr (linuxserver images); their API keys are in vault.yml
+# The media apps (linuxserver images, Recyclarr's own); the API keys are in vault.yml
 projo_prowlarr_version: "3.1.0"
 projo_sonarr_version: "4.0.20"
 projo_radarr_version: "6.4.4"
+projo_bazarr_version: "1.6.2"
+# Its 8 series reads the config-templates its files were copied from
+projo_recyclarr_version: "8.8.1"
