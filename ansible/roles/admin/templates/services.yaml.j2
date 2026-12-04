@@ -39,6 +39,13 @@
           url: http://{{ projo_seerr_upstream }}
           key: "{{ vault_seerr_api_key }}"
 {% endif %}
+{% if projo_wizarr_public_host is defined %}
+    - Wizarr:
+        icon: wizarr.svg
+        href: https://{{ projo_wizarr_public_host }}
+        description: Les invitations
+        siteMonitor: http://projo-wizarr:5690/health
+{% endif %}
 {% if projo_home_apps is defined %}
 - Médiathèque:
 {% for app in projo_home_apps %}

@@ -33,3 +33,16 @@
 		}
 	}
 }
+{% if projo_wizarr_public_host is defined %}
+
+# Wizarr's invitation links. Its admin pages sit behind its own login, which fail2ban watches too
+{{ projo_wizarr_public_host }} {
+	encode zstd gzip
+	reverse_proxy projo-wizarr:5690
+	log {
+		output file /data/projo-wizarr-access.log {
+			roll_keep 10
+		}
+	}
+}
+{% endif %}

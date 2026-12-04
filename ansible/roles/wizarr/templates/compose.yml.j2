@@ -1,0 +1,25 @@
+# {{ ansible_managed }}
+name: projo-wizarr
+
+services:
+  wizarr:
+    image: "ghcr.io/wizarrrr/wizarr:{{ projo_wizarr_version }}"
+    # The shared Caddy reaches it by this name
+    container_name: projo-wizarr
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Europe/Paris
+      # The guests are French
+      FORCE_LANGUAGE: fr
+      # Behind the shared Caddy: read the visitor's address from it, so that Wizarr's own login limit works
+      TRUST_PROXY_HEADERS: "true"
+    volumes:
+      - {{ projo_dir }}/wizarr/data:/data
+    networks: [edge]
+
+networks:
+  edge:
+    name: "{{ projo_edge_network }}"
+    external: true

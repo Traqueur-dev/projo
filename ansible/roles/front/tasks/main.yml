@@ -83,7 +83,7 @@
     src: "{{ item }}.conf"
     dest: /etc/fail2ban/filter.d/{{ item }}.conf
     mode: "0644"
-  loop: [projo-jellyfin, projo-seerr]
+  loop: [projo-jellyfin, projo-seerr, projo-wizarr]
   when: projo_fail2ban.stat.exists
   notify: Reload fail2ban for front
 

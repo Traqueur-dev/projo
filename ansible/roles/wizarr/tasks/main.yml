@@ -1,0 +1,40 @@
+# Wizarr: invitation links that create the Jellyfin account and walk the guest through installing the app.
+# On the shared Caddy's network; the front role publishes it, and it reaches Jellyfin through the host's NetBird tunnel.
+- name: Check that the host gives what the role needs
+  ansible.builtin.assert:
+    that:
+      - projo_wizarr_version is defined
+      - projo_wizarr_public_host is defined
+      - projo_edge_network is defined
+    fail_msg: set projo_wizarr_version, projo_wizarr_public_host and the projo_edge_* values of the host
+
+- name: Create the Wizarr directory
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/wizarr"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# The image drops to PUID/PGID (1000), which must own its database
+- name: Create Wizarr's data directory
+  ansible.builtin.file:
+    path: "{{ projo_dir }}/wizarr/data"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0755"
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/wizarr/compose.yml"
+    mode: "0644"
+
+- name: Start Wizarr
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/wizarr"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"

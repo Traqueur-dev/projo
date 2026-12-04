@@ -15,3 +15,13 @@ filter = projo-seerr
 logpath = {{ projo_edge_logs_dir }}/projo-seerr-access.log
 banaction = iptables-allports
 chain = DOCKER-USER
+{% if projo_wizarr_public_host is defined %}
+
+[projo-wizarr]
+enabled = true
+backend = auto
+filter = projo-wizarr
+logpath = {{ projo_edge_logs_dir }}/projo-wizarr-access.log
+banaction = iptables-allports
+chain = DOCKER-USER
+{% endif %}

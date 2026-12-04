@@ -32,6 +32,9 @@ projo_home_qbittorrent_port: 8080
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev
 projo_seerr_public_host: seerr.ladwein.dev
+# Wizarr's invitation links: an A record to the VPS as well
+projo_wizarr_public_host: invite.ladwein.dev
 
 projo_uptime_kuma_version: "2"
 projo_homepage_version: "v2.2.0"
+projo_wizarr_version: "v2026.12.0"
