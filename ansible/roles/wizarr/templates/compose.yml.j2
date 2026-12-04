@@ -13,8 +13,10 @@ services:
       TZ: Europe/Paris
       # The guests are French
       FORCE_LANGUAGE: fr
-      # Behind the shared Caddy: read the visitor's address from it, so that Wizarr's own login limit works
+      # Behind the shared Caddy and the skin relay: the visitor's address is the second from the end of
+      # X-Forwarded-For, so that Wizarr's own login limit counts each visitor apart
       TRUST_PROXY_HEADERS: "true"
+      PROXY_FIX_X_FOR: "2"
     volumes:
       - {{ projo_dir }}/wizarr/data:/data
       # In place of the bundled Jellyfin steps
