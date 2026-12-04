@@ -22,7 +22,7 @@
     owner: "{{ projo_media_uid if item else 'root' }}"
     group: "{{ projo_media_gid if item else 'root' }}"
     mode: "0755"
-  loop: ["", /prowlarr, /sonarr, /radarr, /bazarr, /recyclarr]
+  loop: ["", /prowlarr, /sonarr, /radarr, /bazarr, /recyclarr, /recyclarr/configs]
 
 - name: Write compose.yml
   ansible.builtin.template:
@@ -31,11 +31,11 @@
     mode: "0600"    # it carries the API keys
   # compose up below recreates the containers when this changes
 
-# Recyclarr reads its configuration from these files: French MULTi.VF (French and original audio), 1080p
+# Recyclarr reads every file in its configs/ directory (its cache and logs sit next to it): French MULTi.VF (French and original audio), 1080p
 - name: Write Recyclarr's configuration
   ansible.builtin.template:
     src: recyclarr-{{ item }}.yml.j2
-    dest: "{{ projo_dir }}/arr/recyclarr/{{ item }}.yml"
+    dest: "{{ projo_dir }}/arr/recyclarr/configs/{{ item }}.yml"
     owner: "{{ projo_media_uid }}"
     group: "{{ projo_media_gid }}"
     mode: "0600"
