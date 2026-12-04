@@ -1,16 +1,12 @@
-# For now a private trial on the VPS, to work on the theme; it moves to the home server when it arrives
+# Jellyfin itself. On a host with the shared Caddy (projo_edge_network set) it joins its network; elsewhere, like the
+# home server, it publishes its port, for the front's relay through NetBird and for the devices at home
 - name: Check that the host gives what the role needs
   ansible.builtin.assert:
     that:
       - projo_jellyfin_version is defined
       - projo_jellyfin_host is defined
-      - projo_jellyfin_upstream is defined
       - projo_domain is defined
-      - projo_netbird_range is defined
-      - projo_edge_network is defined
-      - projo_edge_sites_dir is defined
-      - projo_edge_container is defined
-    fail_msg: set projo_jellyfin_version, projo_jellyfin_host, projo_jellyfin_upstream, projo_domain, projo_netbird_range and the projo_edge_* values
+    fail_msg: set projo_jellyfin_version, projo_jellyfin_host and projo_domain
 
 - name: Create the Jellyfin directories
   ansible.builtin.file:
@@ -24,8 +20,21 @@
     - "{{ projo_dir }}/jellyfin/config"
     - "{{ projo_dir }}/jellyfin/config/config"
     - "{{ projo_dir }}/jellyfin/cache"
-    - "{{ projo_dir }}/jellyfin/media"
-    - "{{ projo_dir }}/jellyfin/media/films"
+    - "{{ projo_jellyfin_media_dir }}"
+    - "{{ projo_jellyfin_media_dir }}/films"
+
+# The graphics chip does the transcoding when the host has one: the container needs its device and the render group
+- name: Look for a graphics device
+  ansible.builtin.stat:
+    path: /dev/dri
+  register: projo_jellyfin_dri
+
+- name: Read the render group
+  ansible.builtin.getent:
+    database: group
+    key: render
+    fail_key: false
+  when: projo_jellyfin_dri.stat.exists
 
 - name: Write compose.yml
   ansible.builtin.template:
@@ -49,13 +58,6 @@
     mode: "0644"
   # The file is replaced, not edited, and a running container keeps seeing the old one
   notify: Restart jellyfin
-
-- name: Give the shared Caddy Jellyfin's private site
-  ansible.builtin.template:
-    src: projo-jellyfin.caddy.j2
-    dest: "{{ projo_edge_sites_dir }}/projo-jellyfin.caddy"
-    mode: "0644"
-  notify: Reload edge for jellyfin
 
 - name: Start Jellyfin
   community.docker.docker_compose_v2:

@@ -1,0 +1,66 @@
+# The public front's side of Jellyfin and Seerr: their private sites on the shared Caddy, and the relay that gives Seerr
+# Projo's colours. Jellyfin and Seerr themselves run wherever projo_*_upstream points: the home server, or a trial here
+- name: Check that the host gives what the role needs
+  ansible.builtin.assert:
+    that:
+      - projo_jellyfin_host is defined
+      - projo_jellyfin_upstream is defined
+      - projo_seerr_host is defined
+      - projo_seerr_upstream is defined
+      - projo_netbird_range is defined
+      - projo_edge_network is defined
+      - projo_edge_sites_dir is defined
+      - projo_edge_container is defined
+    fail_msg: set the projo_jellyfin_*, projo_seerr_*, projo_netbird_range and projo_edge_* values of the host
+
+- name: Create the front's directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ projo_dir }}/front"
+    - "{{ projo_dir }}/front/skin"
+
+- name: Give the Seerr skin relay Projo's stylesheet and logo
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ projo_dir }}/front/skin/{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - { src: "{{ projo_seerr_css }}", dest: seerr.css }
+    - { src: "{{ projo_seerr_logo }}", dest: logo_full.svg }
+  # Mounted as files: a replaced file stays invisible to a running container
+  notify: Restart front skin
+
+- name: Write the Seerr skin relay's configuration
+  ansible.builtin.template:
+    src: skin.conf.j2
+    dest: "{{ projo_dir }}/front/skin.conf"
+    mode: "0644"
+  notify: Restart front skin
+
+- name: Write compose.yml
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ projo_dir }}/front/compose.yml"
+    mode: "0644"
+  # compose up below recreates the container when this changes
+
+- name: Start the Seerr skin relay
+  community.docker.docker_compose_v2:
+    project_src: "{{ projo_dir }}/front"
+    state: present
+    pull: missing
+    remove_orphans: true
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Give the shared Caddy the private sites of Jellyfin and Seerr
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ projo_edge_sites_dir }}/{{ item }}"
+    mode: "0644"
+  loop: [projo-jellyfin.caddy, projo-seerr.caddy]
+  notify: Reload edge for front

@@ -4,7 +4,6 @@ name: projo-jellyfin
 services:
   jellyfin:
     image: "jellyfin/jellyfin:{{ projo_jellyfin_version }}"
-    # The shared Caddy reaches it by this name
     container_name: projo-jellyfin
     restart: unless-stopped
     environment:
@@ -12,12 +11,28 @@ services:
     volumes:
       - {{ projo_dir }}/jellyfin/config:/config
       - {{ projo_dir }}/jellyfin/cache:/cache
-      - {{ projo_dir }}/jellyfin/media:/media:ro
+      - {{ projo_jellyfin_media_dir }}:/media:ro
       # Replaces the web app's theme list
       - {{ projo_dir }}/jellyfin/web-config.json:/jellyfin/jellyfin-web/config.json:ro
+{% if projo_jellyfin_dri.stat.exists | default(false) %}
+    # The graphics chip, for hardware transcoding
+    devices:
+      - /dev/dri:/dev/dri
+{% if ansible_facts.getent_group is defined and 'render' in ansible_facts.getent_group %}
+    group_add:
+      - "{{ ansible_facts.getent_group.render[1] }}"
+{% endif %}
+{% endif %}
+{% if projo_edge_network is defined %}
+    # The shared Caddy reaches it by name
     networks: [edge]
 
 networks:
   edge:
     name: "{{ projo_edge_network }}"
     external: true
+{% else %}
+    # Reached from the front through NetBird, and from the devices at home; the box keeps it off the Internet
+    ports:
+      - "8096:8096"
+{% endif %}

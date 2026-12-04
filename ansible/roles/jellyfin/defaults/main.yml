@@ -1,4 +1,6 @@
 projo_dir: /srv/projo
+# The library: films/ and, later, series/ inside
+projo_jellyfin_media_dir: "{{ projo_dir }}/jellyfin/media"
 # The theme lives in the repository, next to the landing page's design
 projo_jellyfin_css: "{{ playbook_dir }}/../../branding/jellyfin.css"
 # The web app's settings, with only the two Projo themes to choose from

@@ -7,3 +7,9 @@ base_admin_keys:
 
 # Nothing is open to the home network but SSH: everything else arrives through NetBird
 base_open_ports: []
+
+# Jellyfin and Seerr, reached by the front through NetBird under the same private names as before
+projo_domain: projo.ladwein.dev
+projo_jellyfin_host: jellyfin.projo.internal
+projo_jellyfin_version: "10.11.11"
+projo_seerr_version: "v3.5.2"

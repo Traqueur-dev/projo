@@ -1,5 +1,1 @@
 projo_dir: /srv/projo
-projo_seerr_skin_nginx_version: "1.30.8-alpine"
-# Projo's look, kept with the other branding files
-projo_seerr_css: "{{ playbook_dir }}/../../branding/seerr.css"
-projo_seerr_logo: "{{ playbook_dir }}/../../branding/seerr-logo.svg"
