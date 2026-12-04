@@ -12,10 +12,8 @@ projo_caddy_version: "2.11.9"
 projo_netbird_range: 100.119.0.0/16
 projo_admin_host: admin.projo.internal
 projo_uptime_host: uptime.projo.internal
-projo_jellyfin_host: jellyfin.projo.internal
 # Where the shared Caddy finds Jellyfin and Seerr: the home server, through NetBird
 projo_jellyfin_upstream: 100.119.25.241:8096
-projo_seerr_host: seerr.projo.internal
 projo_seerr_upstream: 100.119.25.241:5055
 # Their public names: A records to the VPS, DNS only (Cloudflare's proxy refuses video)
 projo_jellyfin_public_host: jellyfin.ladwein.dev

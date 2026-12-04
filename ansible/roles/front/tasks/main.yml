@@ -1,19 +1,16 @@
-# The public front's side of Jellyfin and Seerr: their private sites on the shared Caddy, and the relay that gives Seerr
+# The public front's side of Jellyfin and Seerr: their public sites on the shared Caddy, and the relay that gives Seerr
 # Projo's colours. Jellyfin and Seerr themselves run wherever projo_*_upstream points: the home server, or a trial here
 - name: Check that the host gives what the role needs
   ansible.builtin.assert:
     that:
-      - projo_jellyfin_host is defined
       - projo_jellyfin_upstream is defined
-      - projo_seerr_host is defined
       - projo_seerr_upstream is defined
       - projo_jellyfin_public_host is defined
       - projo_seerr_public_host is defined
-      - projo_netbird_range is defined
       - projo_edge_network is defined
       - projo_edge_sites_dir is defined
       - projo_edge_container is defined
-    fail_msg: set the projo_jellyfin_*, projo_seerr_*, projo_netbird_range and projo_edge_* values of the host
+    fail_msg: set the projo_jellyfin_*, projo_seerr_* and projo_edge_* values of the host
 
 - name: Create the front's directories
   ansible.builtin.file:
@@ -59,10 +56,17 @@
     remove_orphans: true
   ignore_errors: "{{ ansible_check_mode }}"
 
-- name: Give the shared Caddy the sites of Jellyfin and Seerr, private and public
+- name: Give the shared Caddy the public sites of Jellyfin and Seerr
   ansible.builtin.template:
-    src: "{{ item }}.j2"
-    dest: "{{ projo_edge_sites_dir }}/{{ item }}"
+    src: projo-public.caddy.j2
+    dest: "{{ projo_edge_sites_dir }}/projo-public.caddy"
     mode: "0644"
-  loop: [projo-jellyfin.caddy, projo-seerr.caddy, projo-public.caddy]
+  notify: Reload edge for front
+
+# Their former private names under projo.internal, replaced by the public ones
+- name: Remove the old private sites of Jellyfin and Seerr
+  ansible.builtin.file:
+    path: "{{ projo_edge_sites_dir }}/{{ item }}"
+    state: absent
+  loop: [projo-jellyfin.caddy, projo-seerr.caddy]
   notify: Reload edge for front

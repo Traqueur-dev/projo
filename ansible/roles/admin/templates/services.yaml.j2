@@ -13,11 +13,11 @@
         siteMonitor: http://projo-uptime-kuma:3001
     - Jellyfin:
         icon: jellyfin.svg
-        href: http://{{ projo_jellyfin_host }}/
+        href: https://{{ projo_jellyfin_public_host }}
         description: La vidéothèque, sur le serveur maison
         siteMonitor: http://{{ projo_jellyfin_upstream }}/health
     - Seerr:
         icon: jellyseerr.svg
-        href: http://{{ projo_seerr_host }}/
+        href: https://{{ projo_seerr_public_host }}
         description: Les demandes, sur le serveur maison
         siteMonitor: http://{{ projo_seerr_upstream }}/api/v1/status
